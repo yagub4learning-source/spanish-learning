@@ -872,7 +872,13 @@ updateCurrentSection();
       remoteProgress.forEach(row=>{progress[row.card_id]={fsrs_card:row.fsrs_card,dueAt:row.fsrs_card.dueAt,difficulty:row.fsrs_card.difficulty,stability:row.fsrs_card.stability,stability_fast:row.fsrs_card.stabilityFast,updated_at:row.updated_at};});
       history = [...remoteHistory,...(localStorage.getItem(historyImportKey)==='1' ? history.filter(row=>!remoteHistory.some(remote=>remote.card_id===row.card_id && remote.reviewed_at===row.reviewed_at)) : [])].sort((a,b)=>new Date(b.reviewed_at)-new Date(a.reviewed_at)).slice(0,100).map(row=>({...row,front:deck.find(card=>card.id===row.card_id)?.front || row.card_id}));
       persistLocal(); status.innerHTML = 'Прогресс открыт всем посетителям <span class="sync-badge">публичная колода</span>';
-      renderHistory(); displayNext();
+      renderHistory();
+      if (activeCard) {
+        refreshMetrics(activeCard);
+        refreshSummary();
+      } else {
+        displayNext();
+      }
     } catch (error) {
       status.textContent = `Ошибка синхронизации: ${error.message}`;
     } finally { syncing = false; }
