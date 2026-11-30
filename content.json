@@ -4366,7 +4366,7 @@
     }
   ],
   "numbers": {
-    "title": "Los números: 1–100",
+    "title": "Los números: 1–1000",
     "audio": {
       "src": "numbers.mp3",
       "available": true
@@ -4472,6 +4472,17 @@
       "noventa y ocho",
       "noventa y nueve",
       "cien"
+    ],
+    "largerEntries": [
+      [200, "doscientos"],
+      [300, "trescientos"],
+      [400, "cuatrocientos"],
+      [500, "quinientos"],
+      [600, "seiscientos"],
+      [700, "setecientos"],
+      [800, "ochocientos"],
+      [900, "novecientos"],
+      [1000, "mil"]
     ]
   },
   "calendar": {
