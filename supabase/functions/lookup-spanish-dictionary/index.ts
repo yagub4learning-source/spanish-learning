@@ -23,41 +23,16 @@ const dictionarySchema = {
       items: {
         type: "object",
         properties: {
-          meaning: { type: "string" },
-          explanation: { type: "string" },
-          example: { type: "string" },
-          exampleTranslation: { type: "string" },
+          meaning: { type: "string", description: "Перевод значения на русский язык" },
+          example: { type: "string", description: "Пример употребления на испанском языке" },
+          exampleTranslation: { type: "string", description: "Перевод примера на русский язык" },
         },
-        required: ["meaning", "explanation", "example", "exampleTranslation"],
-        additionalProperties: false,
-      },
-    },
-    fixedExpressions: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          fixedExpression: { type: "string" },
-          translation: { type: "string" },
-        },
-        required: ["fixedExpression", "translation"],
-        additionalProperties: false,
-      },
-    },
-    synonyms: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          synonym: { type: "string" },
-          translation: { type: "string" },
-        },
-        required: ["synonym", "translation"],
+        required: ["meaning", "example", "exampleTranslation"],
         additionalProperties: false,
       },
     },
   },
-  required: ["meanings", "fixedExpressions", "synonyms"],
+  required: ["meanings"],
   additionalProperties: false,
 };
 
@@ -100,28 +75,7 @@ Deno.serve(async (request) => {
           json_schema: { name: "spanish_dictionary", strict: true, schema: dictionarySchema },
         },
         messages: [
-          {
-            role: "system",
-            content: `Ты — испанско-русский словарь современного испанского языка. На вход ты получаешь испанское слово или выражение.
-
-Возвращай JSON со следующими полями:
-- meanings — список наиболее распространённых значений в порядке частоты употребления. Каждое значение содержит meaning (перевод на русский), explanation (краткое объяснение значения), example (пример употребления на испанском), exampleTranslation (перевод примера на русский).
-- fixedExpressions — список распространённых устойчивых выражений и словосочетаний. Каждый элемент содержит fixedExpression и translation.
-- synonyms — список распространённых синонимов. Каждый элемент содержит synonym и translation.
-
-Правила:
-- Ориентируйся преимущественно на современный испанский язык Испании.
-- Отдавай приоритет распространённым и разговорным значениям.
-- Исключай редкие, устаревшие, узкоспециализированные и малораспространённые региональные значения.
-- Используй короткие и естественные примеры уровня A1–B1.
-- Объясняй значения кратко, понятно и по существу.
-- Не дублируй значения.
-- Не придумывай синонимы или устойчивые выражения.
-- Если подходящих элементов нет, возвращай пустой массив.
-- Возвращай строго JSON согласно заданной схеме.
-- Не используй Markdown, HTML или дополнительный текст.`,
-          },
-          { role: "user", content: word },
+          { role: "user", content: `Что значит ${word} в испанском? Давай мне все его значения и примеры употребления.` },
         ],
       }),
     });
@@ -137,7 +91,7 @@ Deno.serve(async (request) => {
     const dictionary = typeof choice?.message?.content === "string"
       ? JSON.parse(choice.message.content)
       : null;
-    if (!dictionary || !Array.isArray(dictionary.meanings) || !Array.isArray(dictionary.fixedExpressions) || !Array.isArray(dictionary.synonyms)) {
+    if (!dictionary || !Array.isArray(dictionary.meanings)) {
       throw new Error("Invalid dictionary response");
     }
     return json(dictionary);

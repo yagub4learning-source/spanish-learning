@@ -966,13 +966,9 @@ updateCurrentSection();
   }
   function renderDictionary(data) {
     const meanings = Array.isArray(data.meanings) ? data.meanings : [];
-    const expressions = Array.isArray(data.fixedExpressions) ? data.fixedExpressions : [];
-    const synonyms = Array.isArray(data.synonyms) ? data.synonyms : [];
-    const parts = [];
-    if (meanings.length) parts.push(`<h3>Значения</h3><ol>${meanings.map(item => `<li><strong>${escapeHTML(item.meaning)}</strong><p class="dictionary-explanation">${escapeHTML(item.explanation)}</p><p lang="es-ES"><em>${escapeHTML(item.example)}</em></p><p>${escapeHTML(item.exampleTranslation)}</p></li>`).join('')}</ol>`);
-    if (expressions.length) parts.push(`<h3>Устойчивые выражения</h3><ul>${expressions.map(item => `<li><strong lang="es-ES">${escapeHTML(item.fixedExpression)}</strong> — ${escapeHTML(item.translation)}</li>`).join('')}</ul>`);
-    if (synonyms.length) parts.push(`<h3>Синонимы</h3><ul>${synonyms.map(item => `<li><strong lang="es-ES">${escapeHTML(item.synonym)}</strong> — ${escapeHTML(item.translation)}</li>`).join('')}</ul>`);
-    dictionaryResults.innerHTML = parts.length ? parts.join('') : '<p>Подходящих значений, выражений и синонимов не найдено.</p>';
+    dictionaryResults.innerHTML = meanings.length
+      ? `<h3>Значения</h3><ol>${meanings.map(item => `<li><strong>${escapeHTML(item.meaning)}</strong><p lang="es-ES"><em>${escapeHTML(item.example)}</em></p><p>${escapeHTML(item.exampleTranslation)}</p></li>`).join('')}</ol>`
+      : '<p>Значения не найдены.</p>';
     dictionaryResults.hidden = false;
     dictionaryStatus.textContent = '';
     positionMenu();
