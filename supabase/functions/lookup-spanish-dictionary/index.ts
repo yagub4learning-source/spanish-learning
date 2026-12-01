@@ -15,26 +15,11 @@ function json(body: unknown, status = 200) {
   });
 }
 
-const dictionarySchema = {
-  type: "object",
-  properties: {
-    meanings: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          meaning: { type: "string", description: "Перевод значения на русский язык" },
-          example: { type: "string", description: "Пример употребления на испанском языке" },
-          exampleTranslation: { type: "string", description: "Перевод примера на русский язык" },
-        },
-        required: ["meaning", "example", "exampleTranslation"],
-        additionalProperties: false,
-      },
-    },
-  },
-  required: ["meanings"],
-  additionalProperties: false,
-};
+function plainText(body: string) {
+  return new Response(body, {
+    headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
 
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -70,12 +55,8 @@ Deno.serve(async (request) => {
       headers: { Authorization: `Bearer ${openAiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: "gpt-4.1-mini",
-        response_format: {
-          type: "json_schema",
-          json_schema: { name: "spanish_dictionary", strict: true, schema: dictionarySchema },
-        },
         messages: [
-          { role: "user", content: `Что значит ${word} в испанском? Давай мне все его значения и примеры употребления.` },
+          { role: "user", content: `Что значит ${word} в испанском языке? Давай мне все его значения и примеры употребления.` },
         ],
       }),
     });
@@ -88,13 +69,9 @@ Deno.serve(async (request) => {
     if (choice?.message?.refusal || choice?.finish_reason === "length") {
       return json({ error: "Не удалось подготовить словарную справку для этого выделения." }, 502);
     }
-    const dictionary = typeof choice?.message?.content === "string"
-      ? JSON.parse(choice.message.content)
-      : null;
-    if (!dictionary || !Array.isArray(dictionary.meanings)) {
-      throw new Error("Invalid dictionary response");
-    }
-    return json(dictionary);
+    const answer = choice?.message?.content;
+    if (typeof answer !== "string" || !answer.trim()) throw new Error("Empty dictionary response");
+    return plainText(answer.trim());
   } catch (error) {
     console.error("Dictionary lookup failed", error instanceof Error ? error.message : "unknown");
     return json({ error: "Не удалось загрузить словарную справку. Попробуй ещё раз." }, 500);
