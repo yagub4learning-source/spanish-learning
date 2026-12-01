@@ -955,7 +955,7 @@ updateCurrentSection();
   const status = menu.querySelector('.card-creation-status');
   const dictionaryCache = new Map();
   let markdownLibraries;
-  let selectedText = '', clickTimer, dictionaryController;
+  let selectedText = '', clickTimer, dictionaryController, menuPointerDownAt = -Infinity;
   const hide = () => { menu.hidden = true; selectedText = ''; dictionaryController?.abort(); };
   function positionMenu() {
     const selection = window.getSelection();
@@ -1024,6 +1024,7 @@ updateCurrentSection();
     }
   }
   function updateSelection() {
+    if (performance.now() - menuPointerDownAt < 700) return;
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed || !selection.rangeCount || document.getElementById('text-panel').hidden) return hide();
     const range = selection.getRangeAt(0);
@@ -1062,7 +1063,7 @@ updateCurrentSection();
     const sentence = event.target.closest('.sentence-toggle');
     clickTimer = setTimeout(() => sentence.click(), 300);
   }, true);
-  [dictionaryButton,createCardsButton,closeButton].forEach(button => button.addEventListener('pointerdown', event => event.preventDefault()));
+  menu.addEventListener('pointerdown', () => { menuPointerDownAt = performance.now(); });
   dictionaryButton.addEventListener('click', () => {
     if (!selectedText || dictionaryButton.disabled) return;
     lookupDictionary(selectedText);
