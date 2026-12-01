@@ -1,2 +1,5 @@
 [functions.generate-word-cards]
 verify_jwt = false
+
+[functions.lookup-spanish-dictionary]
+verify_jwt = false
