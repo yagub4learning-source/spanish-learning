@@ -471,6 +471,7 @@ updateCurrentSection();
 <script>
 (() => {
  const tabs=[...document.querySelectorAll('.section-tab')],panels=[...document.querySelectorAll('[data-view-panel]')];
+ const readingReturnKey='spanish-story-reading-return';
  const textAudio=document.getElementById('fixed-audio'),audio=document.getElementById('audio-story-player');
  const title=document.getElementById('audio-story-title'),list=document.getElementById('audio-story-list'),toggle=document.getElementById('audio-toggle');
  const seek=document.getElementById('audio-seek'),elapsed=document.getElementById('audio-elapsed'),duration=document.getElementById('audio-duration'),speed=document.getElementById('audio-speed');
@@ -490,6 +491,17 @@ updateCurrentSection();
  speed.addEventListener('change',()=>{audio.playbackRate=Number(speed.value);localStorage.setItem(storageKey,speed.value)});
  ['play','pause','ended','timeupdate','loadedmetadata','durationchange','emptied'].forEach(event=>audio.addEventListener(event,refresh));
  const activate=tab=>{const panelId=tab.getAttribute('aria-controls');tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1});panels.forEach(panel=>panel.hidden=panel.id!==panelId);document.body.dataset.activePanel=panelId;textAudio.pause();audio.pause();const textSpeed=document.getElementById('playback-speed'),rate=localStorage.getItem(storageKey)||'1';if([...textSpeed.options].some(option=>option.value===rate))textSpeed.value=rate;if([...speed.options].some(option=>option.value===rate))speed.value=rate;if(panelId==='audio-panel')audio.playbackRate=Number(speed.value);window.dispatchEvent(new CustomEvent('learningsectionchange',{detail:panelId}))};
+ const activateByPanelId=panelId=>{const tab=tabs.find(item=>item.getAttribute('aria-controls')===panelId);if(tab)activate(tab)};
+ if (!history.state?.learningPanel) history.replaceState({learningPanel:'text-panel'},'',location.href);
+ window.addEventListener('popstate',event=>{
+  const panelId=event.state?.learningPanel||'text-panel';
+  activateByPanelId(panelId);
+  if(panelId==='text-panel'){
+   const saved=event.state?.readingScrollY ?? Number(sessionStorage.getItem(readingReturnKey));
+   if(Number.isFinite(saved))requestAnimationFrame(()=>window.scrollTo(0,saved));
+   sessionStorage.removeItem(readingReturnKey);
+  }
+ });
  tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();activate(tabs[next])})});
 })();
 </script>
@@ -1086,6 +1098,10 @@ updateCurrentSection();
       status.textContent = 'Дождись завершения создания предыдущих карточек.';
       return;
     }
+    const readingScrollY = window.scrollY;
+    sessionStorage.setItem('spanish-story-reading-return', String(readingScrollY));
+    history.replaceState({...history.state, learningPanel:'text-panel', readingScrollY}, '', location.href);
+    history.pushState({learningPanel:'cards-panel'}, '', location.href);
     document.getElementById('word-input').value = selectedText;
     hide();
     window.getSelection()?.removeAllRanges();
