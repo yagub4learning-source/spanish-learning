@@ -416,10 +416,19 @@ function finishNavigationScroll() {
   navigationScrollTarget = null;
   clearTimeout(navigationScrollTimer);
 }
-sectionLinks.forEach(link => link.addEventListener('click', () => {
+sectionLinks.forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
   navigationScrollTarget = link.hash.slice(1);
   setCurrentSection(navigationScrollTarget);
-  document.getElementById(navigationScrollTarget)?.scrollIntoView({behavior:'smooth', block:'start'});
+  const target = document.getElementById(navigationScrollTarget);
+  if (target) {
+    if (location.hash !== link.hash) {
+      history.replaceState({...history.state, learningPanel:'text-panel', readingScrollY:window.scrollY}, '', location.href);
+      history.pushState({learningPanel:'text-panel'}, '', link.hash);
+    }
+    const targetY = window.scrollY + target.getBoundingClientRect().top - 24;
+    window.scrollTo({top:Math.max(0, targetY), behavior:'instant'});
+  }
   clearTimeout(navigationScrollTimer);
   navigationScrollTimer = setTimeout(finishNavigationScroll, 1600);
 }));
