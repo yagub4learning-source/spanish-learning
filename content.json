@@ -4363,6 +4363,245 @@
         "src": "el-nuevo-peinado-de-paula.mp3",
         "available": false
       }
+    },
+    {
+      "id": "story-16",
+      "title": "Una tarde en Valencia",
+      "level": "A1",
+      "es": [
+        "Hoy es martes y Lucía llega a Valencia para visitar a su amiga Marta.",
+        "Marta vive allí y trabaja en una librería del centro.",
+        "Por la mañana, Lucía le escribe: «¿Dónde estás?».",
+        "«Estoy en casa. Nos vemos a las diez en el restaurante de la plaza», responde Marta.",
+        "Lucía mira el mapa en el móvil, pero no conoce bien la ciudad.",
+        "Pregunta a un hombre: «Perdone, ¿en qué calle está la estación de metro?».",
+        "«Sigue todo recto y gira en la siguiente calle a la derecha. La estación está a la izquierda», le explica.",
+        "Lucía da las gracias y camina hasta la estación.",
+        "Desde allí, toma el metro hasta el centro.",
+        "Al salir, vuelve a mirar el mapa y llama a Marta.",
+        "«Ya estoy en la plaza. ¿Dónde está el restaurante?».",
+        "«Está al lado de la fuente. Estamos muy cerca», dice Marta.",
+        "Lucía ve a su amiga junto a una terraza y las dos se saludan.",
+        "«¡Hola! ¿Qué tal el viaje?», pregunta Marta.",
+        "«Muy bien. He venido en tren desde Castellón. Desde Castellón se tarda veinte minutos en tren», responde Lucía.",
+        "Las amigas entran en el restaurante y se sientan junto a la ventana.",
+        "«¿Qué quieres tomar?», pregunta Marta.",
+        "«Una ensalada y una botella de agua, por favor».",
+        "El camarero trae la carta y Lucía pregunta: «¿Cuánto cuesta una botella de agua?».",
+        "«Dos euros», responde él.",
+        "«Está bien. No tengo mucha sed», dice Lucía.",
+        "Después de comer, Marta busca el baño.",
+        "«Perdona, ¿dónde está el baño?», pregunta al camarero.",
+        "«Al fondo, a la izquierda».",
+        "Cuando terminan, piden la cuenta y salen a pasear por el centro.",
+        "Marta tiene que volver al trabajo, pero Lucía está libre el resto de la tarde.",
+        "«¿Quieres visitar el mercado conmigo?», pregunta Lucía.",
+        "«¡Claro! Hoy puedo salir antes».",
+        "Las dos amigas caminan por las calles y hablan de sus planes.",
+        "Antes de despedirse, Marta dice: «Ha sido una tarde estupenda. Hasta pronto».",
+        "Lucía vuelve al hotel contenta. Ahora conoce un poco mejor Valencia y tiene una nueva ruta para mañana."
+      ],
+      "ru": [
+        "Сегодня вторник, и Лусия приезжает в Валенсию навестить подругу Марту.",
+        "Марта живёт там и работает в книжном магазине в центре.",
+        "Утром Лусия пишет ей: «Где ты?»",
+        "«Я дома. Встретимся в десять в ресторане на площади», — отвечает Марта.",
+        "Лусия смотрит карту в телефоне, но плохо знает город.",
+        "Она спрашивает мужчину: «Извините, на какой улице станция метро?»",
+        "«Идите всё время прямо и поверните на следующей улице направо. Станция будет слева», — объясняет он.",
+        "Лусия благодарит его и идёт к станции.",
+        "Оттуда она едет на метро до центра.",
+        "Выйдя, она снова смотрит на карту и звонит Марте.",
+        "«Я уже на площади. Где ресторан?»",
+        "«Он рядом с фонтаном. Мы совсем близко», — говорит Марта.",
+        "Лусия видит подругу у летней террасы, и они здороваются.",
+        "«Привет! Как добралась?» — спрашивает Марта.",
+        "«Очень хорошо. Я приехала на поезде. От станции ехать двадцать минут», — отвечает Лусия.",
+        "Подруги заходят в ресторан и садятся у окна.",
+        "«Что будешь заказывать?» — спрашивает Марта.",
+        "«Салат и бутылку воды, пожалуйста».",
+        "Официант приносит меню, и Лусия спрашивает: «Сколько стоит бутылка воды?»",
+        "«Два евро», — отвечает он.",
+        "«Хорошо. Я не очень хочу пить», — говорит Лусия.",
+        "После еды Марта ищет туалет.",
+        "«Извините, где туалет?» — спрашивает она официанта.",
+        "«В глубине, слева».",
+        "Когда они заканчивают, подруги просят счёт и выходят прогуляться по центру.",
+        "Марте нужно вернуться на работу, а Лусия свободна до конца дня.",
+        "«Хочешь сходить со мной на рынок?» — спрашивает Лусия.",
+        "«Конечно! Сегодня я могу уйти пораньше».",
+        "Подруги гуляют по улицам и рассказывают о своих планах.",
+        "Перед тем как попрощаться, Марта говорит: «Это был чудесный день. До скорого».",
+        "Лусия возвращается в отель довольная. Теперь она немного лучше знает Валенсию и запомнила новый маршрут на завтра."
+      ],
+      "vocab": [
+        [
+          "¿En qué calle está…?",
+          "На какой улице находится…?"
+        ],
+        [
+          "todo recto",
+          "всё время прямо"
+        ],
+        [
+          "girar en la siguiente calle",
+          "повернуть на следующей улице"
+        ],
+        [
+          "estamos muy cerca",
+          "мы совсем близко"
+        ],
+        [
+          "Se tarda veinte minutos.",
+          "Дорога занимает двадцать минут."
+        ],
+        [
+          "¿Cuánto cuesta una botella de agua?",
+          "Сколько стоит бутылка воды?"
+        ],
+        [
+          "al fondo, a la izquierda",
+          "в глубине, слева"
+        ],
+        [
+          "estar libre",
+          "быть свободным"
+        ]
+      ],
+      "full_text": {
+        "es": "Hoy es martes y Lucía llega a Valencia para visitar a su amiga Marta.\n\nMarta vive allí y trabaja en una librería del centro.\n\nPor la mañana, Lucía le escribe: «¿Dónde estás?».\n\n«Estoy en casa. Nos vemos a las diez en el restaurante de la plaza», responde Marta.\n\nLucía mira el mapa en el móvil, pero no conoce bien la ciudad.\n\nPregunta a un hombre: «Perdone, ¿en qué calle está la estación de metro?».\n\n«Sigue todo recto y gira en la siguiente calle a la derecha. La estación está a la izquierda», le explica.\n\nLucía da las gracias y camina hasta la estación.\n\nDesde allí, toma el metro hasta el centro.\n\nAl salir, vuelve a mirar el mapa y llama a Marta.\n\n«Ya estoy en la plaza. ¿Dónde está el restaurante?».\n\n«Está al lado de la fuente. Estamos muy cerca», dice Marta.\n\nLucía ve a su amiga junto a una terraza y las dos se saludan.\n\n«¡Hola! ¿Qué tal el viaje?», pregunta Marta.\n\n«Muy bien. He venido en tren desde Castellón. Desde Castellón se tarda veinte minutos en tren», responde Lucía.\n\nLas amigas entran en el restaurante y se sientan junto a la ventana.\n\n«¿Qué quieres tomar?», pregunta Marta.\n\n«Una ensalada y una botella de agua, por favor».\n\nEl camarero trae la carta y Lucía pregunta: «¿Cuánto cuesta una botella de agua?».\n\n«Dos euros», responde él.\n\n«Está bien. No tengo mucha sed», dice Lucía.\n\nDespués de comer, Marta busca el baño.\n\n«Perdona, ¿dónde está el baño?», pregunta al camarero.\n\n«Al fondo, a la izquierda».\n\nCuando terminan, piden la cuenta y salen a pasear por el centro.\n\nMarta tiene que volver al trabajo, pero Lucía está libre el resto de la tarde.\n\n«¿Quieres visitar el mercado conmigo?», pregunta Lucía.\n\n«¡Claro! Hoy puedo salir antes».\n\nLas dos amigas caminan por las calles y hablan de sus planes.\n\nAntes de despedirse, Marta dice: «Ha sido una tarde estupenda. Hasta pronto».\n\nLucía vuelve al hotel contenta. Ahora conoce un poco mejor Valencia y tiene una nueva ruta para mañana.",
+        "ru": "Сегодня вторник, и Лусия приезжает в Валенсию навестить подругу Марту.\n\nМарта живёт там и работает в книжном магазине в центре.\n\nУтром Лусия пишет ей: «Где ты?»\n\n«Я дома. Встретимся в десять в ресторане на площади», — отвечает Марта.\n\nЛусия смотрит карту в телефоне, но плохо знает город.\n\nОна спрашивает мужчину: «Извините, на какой улице станция метро?»\n\n«Идите всё время прямо и поверните на следующей улице направо. Станция будет слева», — объясняет он.\n\nЛусия благодарит его и идёт к станции.\n\nОттуда она едет на метро до центра.\n\nВыйдя, она снова смотрит на карту и звонит Марте.\n\n«Я уже на площади. Где ресторан?»\n\n«Он рядом с фонтаном. Мы совсем близко», — говорит Марта.\n\nЛусия видит подругу у летней террасы, и они здороваются.\n\n«Привет! Как добралась?» — спрашивает Марта.\n\n«Очень хорошо. Я приехала на поезде. От станции ехать двадцать минут», — отвечает Лусия.\n\nПодруги заходят в ресторан и садятся у окна.\n\n«Что будешь заказывать?» — спрашивает Марта.\n\n«Салат и бутылку воды, пожалуйста».\n\nОфициант приносит меню, и Лусия спрашивает: «Сколько стоит бутылка воды?»\n\n«Два евро», — отвечает он.\n\n«Хорошо. Я не очень хочу пить», — говорит Лусия.\n\nПосле еды Марта ищет туалет.\n\n«Извините, где туалет?» — спрашивает она официанта.\n\n«В глубине, слева».\n\nКогда они заканчивают, подруги просят счёт и выходят прогуляться по центру.\n\nМарте нужно вернуться на работу, а Лусия свободна до конца дня.\n\n«Хочешь сходить со мной на рынок?» — спрашивает Лусия.\n\n«Конечно! Сегодня я могу уйти пораньше».\n\nПодруги гуляют по улицам и рассказывают о своих планах.\n\nПеред тем как попрощаться, Марта говорит: «Это был чудесный день. До скорого».\n\nЛусия возвращается в отель довольная. Теперь она немного лучше знает Валенсию и запомнила новый маршрут на завтра."
+      },
+      "sentences": [
+        {
+          "es": "Hoy es martes y Lucía llega a Valencia para visitar a su amiga Marta.",
+          "ru": "Сегодня вторник, и Лусия приезжает в Валенсию навестить подругу Марту."
+        },
+        {
+          "es": "Marta vive allí y trabaja en una librería del centro.",
+          "ru": "Марта живёт там и работает в книжном магазине в центре."
+        },
+        {
+          "es": "Por la mañana, Lucía le escribe: «¿Dónde estás?».",
+          "ru": "Утром Лусия пишет ей: «Где ты?»"
+        },
+        {
+          "es": "«Estoy en casa. Nos vemos a las diez en el restaurante de la plaza», responde Marta.",
+          "ru": "«Я дома. Встретимся в десять в ресторане на площади», — отвечает Марта."
+        },
+        {
+          "es": "Lucía mira el mapa en el móvil, pero no conoce bien la ciudad.",
+          "ru": "Лусия смотрит карту в телефоне, но плохо знает город."
+        },
+        {
+          "es": "Pregunta a un hombre: «Perdone, ¿en qué calle está la estación de metro?».",
+          "ru": "Она спрашивает мужчину: «Извините, на какой улице станция метро?»"
+        },
+        {
+          "es": "«Sigue todo recto y gira en la siguiente calle a la derecha. La estación está a la izquierda», le explica.",
+          "ru": "«Идите всё время прямо и поверните на следующей улице направо. Станция будет слева», — объясняет он."
+        },
+        {
+          "es": "Lucía da las gracias y camina hasta la estación.",
+          "ru": "Лусия благодарит его и идёт к станции."
+        },
+        {
+          "es": "Desde allí, toma el metro hasta el centro.",
+          "ru": "Оттуда она едет на метро до центра."
+        },
+        {
+          "es": "Al salir, vuelve a mirar el mapa y llama a Marta.",
+          "ru": "Выйдя, она снова смотрит на карту и звонит Марте."
+        },
+        {
+          "es": "«Ya estoy en la plaza. ¿Dónde está el restaurante?».",
+          "ru": "«Я уже на площади. Где ресторан?»"
+        },
+        {
+          "es": "«Está al lado de la fuente. Estamos muy cerca», dice Marta.",
+          "ru": "«Он рядом с фонтаном. Мы совсем близко», — говорит Марта."
+        },
+        {
+          "es": "Lucía ve a su amiga junto a una terraza y las dos se saludan.",
+          "ru": "Лусия видит подругу у летней террасы, и они здороваются."
+        },
+        {
+          "es": "«¡Hola! ¿Qué tal el viaje?», pregunta Marta.",
+          "ru": "«Привет! Как добралась?» — спрашивает Марта."
+        },
+        {
+          "es": "«Muy bien. He venido en tren desde Castellón. Desde Castellón se tarda veinte minutos en tren», responde Lucía.",
+          "ru": "«Очень хорошо. Я приехала на поезде. От станции ехать двадцать минут», — отвечает Лусия."
+        },
+        {
+          "es": "Las amigas entran en el restaurante y se sientan junto a la ventana.",
+          "ru": "Подруги заходят в ресторан и садятся у окна."
+        },
+        {
+          "es": "«¿Qué quieres tomar?», pregunta Marta.",
+          "ru": "«Что будешь заказывать?» — спрашивает Марта."
+        },
+        {
+          "es": "«Una ensalada y una botella de agua, por favor».",
+          "ru": "«Салат и бутылку воды, пожалуйста»."
+        },
+        {
+          "es": "El camarero trae la carta y Lucía pregunta: «¿Cuánto cuesta una botella de agua?».",
+          "ru": "Официант приносит меню, и Лусия спрашивает: «Сколько стоит бутылка воды?»"
+        },
+        {
+          "es": "«Dos euros», responde él.",
+          "ru": "«Два евро», — отвечает он."
+        },
+        {
+          "es": "«Está bien. No tengo mucha sed», dice Lucía.",
+          "ru": "«Хорошо. Я не очень хочу пить», — говорит Лусия."
+        },
+        {
+          "es": "Después de comer, Marta busca el baño.",
+          "ru": "После еды Марта ищет туалет."
+        },
+        {
+          "es": "«Perdona, ¿dónde está el baño?», pregunta al camarero.",
+          "ru": "«Извините, где туалет?» — спрашивает она официанта."
+        },
+        {
+          "es": "«Al fondo, a la izquierda».",
+          "ru": "«В глубине, слева»."
+        },
+        {
+          "es": "Cuando terminan, piden la cuenta y salen a pasear por el centro.",
+          "ru": "Когда они заканчивают, подруги просят счёт и выходят прогуляться по центру."
+        },
+        {
+          "es": "Marta tiene que volver al trabajo, pero Lucía está libre el resto de la tarde.",
+          "ru": "Марте нужно вернуться на работу, а Лусия свободна до конца дня."
+        },
+        {
+          "es": "«¿Quieres visitar el mercado conmigo?», pregunta Lucía.",
+          "ru": "«Хочешь сходить со мной на рынок?» — спрашивает Лусия."
+        },
+        {
+          "es": "«¡Claro! Hoy puedo salir antes».",
+          "ru": "«Конечно! Сегодня я могу уйти пораньше»."
+        },
+        {
+          "es": "Las dos amigas caminan por las calles y hablan de sus planes.",
+          "ru": "Подруги гуляют по улицам и рассказывают о своих планах."
+        },
+        {
+          "es": "Antes de despedirse, Marta dice: «Ha sido una tarde estupenda. Hasta pronto».",
+          "ru": "Перед тем как попрощаться, Марта говорит: «Это был чудесный день. До скорого»."
+        },
+        {
+          "es": "Lucía vuelve al hotel contenta. Ahora conoce un poco mejor Valencia y tiene una nueva ruta para mañana.",
+          "ru": "Лусия возвращается в отель довольная. Теперь она немного лучше знает Валенсию и запомнила новый маршрут на завтра."
+        }
+      ],
+      "audio": {
+        "src": "una-tarde-en-valencia.mp3",
+        "available": false
+      }
     }
   ],
   "numbers": {
