@@ -419,6 +419,7 @@ function finishNavigationScroll() {
 sectionLinks.forEach(link => link.addEventListener('click', () => {
   navigationScrollTarget = link.hash.slice(1);
   setCurrentSection(navigationScrollTarget);
+  document.getElementById(navigationScrollTarget)?.scrollIntoView({behavior:'smooth', block:'start'});
   clearTimeout(navigationScrollTimer);
   navigationScrollTimer = setTimeout(finishNavigationScroll, 1600);
 }));
