@@ -4371,6 +4371,13 @@
       "src": "numbers.mp3",
       "available": true
     },
+    "extendedAudio": {
+      "title": "Los números: 100–1000",
+      "audio": {
+        "src": "numbers-100-1000.mp3",
+        "available": true
+      }
+    },
     "entries": [
       "uno",
       "dos",

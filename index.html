@@ -325,7 +325,10 @@ document.addEventListener('click', event => {
 dockPlayer.addEventListener('error', () => { note.textContent = 'Аудиофайл пока недоступен.'; });
 
 function renderNumbers() {
+  const numbersAudioIndex = stories.length;
   stories.push(content.numbers);
+  const extendedNumbersAudioIndex = stories.length;
+  stories.push(content.numbers.extendedAudio);
   const word = n => content.numbers.entries[n-1];
   const groups = Array.from({length:10}, (_,group) => {
     const start = group*10+1;
@@ -337,7 +340,7 @@ function renderNumbers() {
   }).join('');
   const largerRows = content.numbers.largerEntries.map(([n, spelling]) => `<tr><td>${n}</td><td lang="es-ES">${spelling}</td></tr>`).join('');
   const largerGroup = `<div class="number-group"><table><caption>Las centenas y mil · Сотни и тысяча</caption><thead><tr><th scope="col">ЧИСЛО</th><th scope="col">ESPAÑOL</th></tr></thead><tbody>${largerRows}</tbody></table></div>`;
-  main.insertAdjacentHTML('beforeend', `<article id="numbers"><div class="eyebrow">РАЗДЕЛ 01 · A1</div><h2 lang="es-ES">Los números: 1–1000</h2><button class="story-play" type="button" data-story="${stories.length-1}" data-play-label="Слушать числа 1–100" aria-label="Слушать числа от 1 до 100">▶ Слушать числа 1–100</button><p class="numbers-intro">Числа от 1 до 1000 · В таблице ниже — новые формы сотен и тысячи; 100 (cien) уже есть в списке выше.</p><div class="number-groups">${groups}${largerGroup}</div><p class="numbers-intro">Чтобы составить число, добавь знакомое число: <span lang="es-ES">ciento quince</span> — 115, <span lang="es-ES">ciento cuarenta y nueve</span> — 149. Например, 249 — <span lang="es-ES">doscientos cuarenta y nueve</span>.</p></article>`);
+  main.insertAdjacentHTML('beforeend', `<article id="numbers"><div class="eyebrow">РАЗДЕЛ 01 · A1</div><h2 lang="es-ES">Los números: 1–1000</h2><button class="story-play" type="button" data-story="${numbersAudioIndex}" data-play-label="Слушать числа 1–100" aria-label="Слушать числа от 1 до 100">▶ Слушать числа 1–100</button> <button class="story-play" type="button" data-story="${extendedNumbersAudioIndex}" data-play-label="Слушать числа 100–1000" aria-label="Слушать числа от 100 до 1000">▶ Слушать числа 100–1000</button><p class="numbers-intro">Числа от 1 до 1000 · В таблице ниже — новые формы сотен и тысячи; 100 (cien) уже есть в списке выше.</p><div class="number-groups">${groups}${largerGroup}</div><p class="numbers-intro">Чтобы составить число, добавь знакомое число: <span lang="es-ES">ciento quince</span> — 115, <span lang="es-ES">ciento cuarenta y nueve</span> — 149. Например, 249 — <span lang="es-ES">doscientos cuarenta y nueve</span>.</p></article>`);
   document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#numbers"><span class="eyebrow">01 · A1</span><br><span lang="es-ES">Los números: 1–1000</span></a>');
 }
 
