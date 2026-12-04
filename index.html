@@ -9,7 +9,9 @@ body{padding-bottom:150px}.audio{display:none}.player-dock{position:fixed;bottom
 
 .calendar-group{border:1px solid #dfe5d6;border-radius:14px;padding:14px;background:#fafbf6;align-self:start}.calendar-group table{margin:0;font-size:17px}.calendar-group caption{text-align:left;font:600 16px/1.5 system-ui;color:#285b4d;padding:5px 10px 15px}.calendar-group td:first-child{color:#285b4d;font-weight:600}.calendar-group tr:last-child td{border-bottom:0}
 
-#story-nav a[href="#numbers"],#story-nav a[href="#calendar"]{background:#e5f1fc;color:#245677;border:1px solid #c9e1f5;border-radius:12px;margin-top:8px}#story-nav a[href="#numbers"] .eyebrow,#story-nav a[href="#calendar"] .eyebrow{color:#46799d}#story-nav a[href="#numbers"]:hover,#story-nav a[href="#calendar"]:hover{background:#d5eafb}
+#story-nav a[href="#alphabet"],#story-nav a[href="#numbers"],#story-nav a[href="#calendar"]{background:#e5f1fc;color:#245677;border:1px solid #c9e1f5;border-radius:12px;margin-top:8px}#story-nav a[href="#alphabet"] .eyebrow,#story-nav a[href="#numbers"] .eyebrow,#story-nav a[href="#calendar"] .eyebrow{color:#46799d}#story-nav a[href="#alphabet"]:hover,#story-nav a[href="#numbers"]:hover,#story-nav a[href="#calendar"]:hover{background:#d5eafb}
+
+.alphabet-table-wrap{overflow-x:auto;border:1px solid #dfe5d6;border-radius:14px;background:#fafbf6}.alphabet-table{margin:0;min-width:520px;font-size:16px}.alphabet-table th,.alphabet-table td{padding:9px 12px}.alphabet-table td:first-child{width:64px;color:#285b4d;font:700 22px Georgia,serif}.alphabet-table td:nth-child(2){font-weight:600}.alphabet-table tr:last-child td{border-bottom:0}.alphabet-note{margin-top:22px;padding:16px 18px;border-left:3px solid #9eb58a;border-radius:8px;background:#f3f5ee;color:#52605a}.alphabet-note p{margin:0 0 8px}.alphabet-note p:last-child{margin-bottom:0}
 
 .flowing-paragraph{margin:0}.sentence-toggle{display:inline;appearance:none;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:inherit;padding:0;margin:0;cursor:pointer;white-space:normal}.sentence-toggle:hover{background:#edf2e7}.sentence-toggle[aria-expanded="true"]{background:#e5edde;color:#245e4d}.sentence-toggle:focus-visible{outline:2px solid #cf8e37;outline-offset:3px}.sentence-translation[hidden]{display:none}
 
@@ -24,7 +26,7 @@ body{padding-bottom:150px}.audio{display:none}.player-dock{position:fixed;bottom
 
 .dialogue-turn{display:block;margin:0;padding-left:1.1em;text-indent:-1.1em}.sentence-paragraph{margin:0}
 
-#story-nav a[aria-current="location"]{background:#d5e8dc;color:#173f39;box-shadow:inset 4px 0 0 #286054;border-radius:10px;font-weight:650}#story-nav a[aria-current="location"] .eyebrow{color:#285b4d}#story-nav a[href="#numbers"][aria-current="location"],#story-nav a[href="#calendar"][aria-current="location"]{background:#cbe4fa;box-shadow:inset 4px 0 0 #367db3;border-color:#8dbde2}#story-nav a[href="#numbers"][aria-current="location"] .eyebrow,#story-nav a[href="#calendar"][aria-current="location"] .eyebrow{color:#245677}
+#story-nav a[aria-current="location"]{background:#d5e8dc;color:#173f39;box-shadow:inset 4px 0 0 #286054;border-radius:10px;font-weight:650}#story-nav a[aria-current="location"] .eyebrow{color:#285b4d}#story-nav a[href="#alphabet"][aria-current="location"],#story-nav a[href="#numbers"][aria-current="location"],#story-nav a[href="#calendar"][aria-current="location"]{background:#cbe4fa;box-shadow:inset 4px 0 0 #367db3;border-color:#8dbde2}#story-nav a[href="#alphabet"][aria-current="location"] .eyebrow,#story-nav a[href="#numbers"][aria-current="location"] .eyebrow,#story-nav a[href="#calendar"][aria-current="location"] .eyebrow{color:#245677}
 
 
 
@@ -324,6 +326,23 @@ document.addEventListener('click', event => {
 ['play','pause','ended'].forEach(event => dockPlayer.addEventListener(event, updateButtons));
 dockPlayer.addEventListener('error', () => { note.textContent = 'Аудиофайл пока недоступен.'; });
 
+function renderAlphabet() {
+  const letters = [
+    ['A a','a','amigo','амиго'],['B b','be','boca','бока'],['C c','ce','cielo','θьело'],
+    ['D d','de','día','диа'],['E e','e','mesa','меса'],['F f','efe','foto','фото'],
+    ['G g','ge','gente','хенте'],['H h','hache','hola','ола'],['I i','i','isla','исла'],
+    ['J j','jota','jamón','хамон'],['K k','ka','kilo','кило'],['L l','ele','libro','либро'],
+    ['M m','eme','mano','мано'],['N n','ene','noche','ноче'],['Ñ ñ','eñe','niño','ниньо'],
+    ['O o','o','ocho','очо'],['P p','pe','pan','пан'],['Q q','cu','queso','кесо'],
+    ['R r','erre','pero','перо'],['S s','ese','sí','си'],['T t','te','tarde','тарде'],
+    ['U u','u','uno','уно'],['V v','uve','vaso','басо'],['W w','uve doble','web','уэб'],
+    ['X x','equis','taxi','такси'],['Y y','ye','yo','йо'],['Z z','zeta','zapato','θапато']
+  ];
+  const rows = letters.map(([letter,name,example,approx]) => `<tr><td lang="es-ES">${letter}</td><td lang="es-ES">${name}</td><td><span lang="es-ES">${example}</span> <span lang="ru">— ${approx}</span></td></tr>`).join('');
+  main.insertAdjacentHTML('beforeend', `<article id="alphabet"><div class="eyebrow">РАЗДЕЛ 01 · A1</div><h2>Spanish alphabet</h2><p class="numbers-intro">В испанском алфавите 27 букв. В таблице — название каждой буквы и пример её звучания в слове; русская запись приблизительная.</p><div class="alphabet-table-wrap"><table class="alphabet-table"><thead><tr><th scope="col">БУКВА</th><th scope="col">НАЗВАНИЕ</th><th scope="col">ПРИМЕР · ПРИМЕРНОЕ ЗВУЧАНИЕ</th></tr></thead><tbody>${rows}</tbody></table></div><div class="alphabet-note"><p><strong>Обрати внимание:</strong> <span lang="es-ES">h</span> не произносится; <span lang="es-ES">ñ</span> — отдельная буква; <span lang="es-ES">ch</span> и <span lang="es-ES">ll</span> — сочетания букв.</p><p>В Испании <span lang="es-ES">c</span> перед <span lang="es-ES">e, i</span> и <span lang="es-ES">z</span> обычно звучат как межзубный [θ]. Буквы <span lang="es-ES">b</span> и <span lang="es-ES">v</span> обозначают один и тот же звук.</p><p>Название <span lang="es-ES">ye</span> также часто называют <span lang="es-ES">i griega</span>. Для <span lang="es-ES">rr</span> и <span lang="es-ES">r</span> в начале слова произноси раскатистое «р».</p></div></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#alphabet"><span class="eyebrow">01 · A1</span><br><span>Spanish alphabet</span></a>');
+}
+
 function renderNumbers() {
   const numbersAudioIndex = stories.length;
   stories.push(content.numbers);
@@ -340,8 +359,8 @@ function renderNumbers() {
   }).join('');
   const largerRows = content.numbers.largerEntries.map(([n, spelling]) => `<tr><td>${n}</td><td lang="es-ES">${spelling}</td></tr>`).join('');
   const largerGroup = `<div class="number-group"><table><caption>Las centenas y mil · Сотни и тысяча</caption><thead><tr><th scope="col">ЧИСЛО</th><th scope="col">ESPAÑOL</th></tr></thead><tbody>${largerRows}</tbody></table></div>`;
-  main.insertAdjacentHTML('beforeend', `<article id="numbers"><div class="eyebrow">РАЗДЕЛ 01 · A1</div><h2 lang="es-ES">Los números: 1–1000</h2><button class="story-play" type="button" data-story="${numbersAudioIndex}" data-play-label="Слушать числа 1–100" aria-label="Слушать числа от 1 до 100">▶ Слушать числа 1–100</button> <button class="story-play" type="button" data-story="${extendedNumbersAudioIndex}" data-play-label="Слушать числа 100–1000" aria-label="Слушать числа от 100 до 1000">▶ Слушать числа 100–1000</button><p class="numbers-intro">Числа от 1 до 1000 · В таблице ниже — новые формы сотен и тысячи; 100 (cien) уже есть в списке выше.</p><div class="number-groups">${groups}${largerGroup}</div><p class="numbers-intro">Чтобы составить число, добавь знакомое число: <span lang="es-ES">ciento quince</span> — 115, <span lang="es-ES">ciento cuarenta y nueve</span> — 149. Например, 249 — <span lang="es-ES">doscientos cuarenta y nueve</span>.</p></article>`);
-  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#numbers"><span class="eyebrow">01 · A1</span><br><span lang="es-ES">Los números: 1–1000</span></a>');
+  main.insertAdjacentHTML('beforeend', `<article id="numbers"><div class="eyebrow">РАЗДЕЛ 02 · A1</div><h2 lang="es-ES">Los números: 1–1000</h2><button class="story-play" type="button" data-story="${numbersAudioIndex}" data-play-label="Слушать числа 1–100" aria-label="Слушать числа от 1 до 100">▶ Слушать числа 1–100</button> <button class="story-play" type="button" data-story="${extendedNumbersAudioIndex}" data-play-label="Слушать числа 100–1000" aria-label="Слушать числа от 100 до 1000">▶ Слушать числа 100–1000</button><p class="numbers-intro">Числа от 1 до 1000 · В таблице ниже — новые формы сотен и тысячи; 100 (cien) уже есть в списке выше.</p><div class="number-groups">${groups}${largerGroup}</div><p class="numbers-intro">Чтобы составить число, добавь знакомое число: <span lang="es-ES">ciento quince</span> — 115, <span lang="es-ES">ciento cuarenta y nueve</span> — 149. Например, 249 — <span lang="es-ES">doscientos cuarenta y nueve</span>.</p></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#numbers"><span class="eyebrow">02 · A1</span><br><span lang="es-ES">Los números: 1–1000</span></a>');
 }
 
 
@@ -353,21 +372,22 @@ function renderCalendar() {
   const months = content.calendar.months.entries;
   const weekdays = content.calendar.weekdays.entries;
   const table = (caption, entries) => `<div class="calendar-group"><table><caption lang="es-ES">${caption}</caption><thead><tr><th scope="col">ESPAÑOL</th><th scope="col">РУССКИЙ</th></tr></thead><tbody>${entries.map(([es,ru]) => `<tr><td lang="es-ES">${es}</td><td lang="ru">${ru}</td></tr>`).join('')}</tbody></table></div>`;
-  main.insertAdjacentHTML('beforeend', `<article id="calendar"><div class="eyebrow">РАЗДЕЛ 02 · A1</div><h2 lang="es-ES">Los meses y los días de la semana</h2><p class="numbers-intro">Месяцы и дни недели. В испанском их названия пишутся со строчной буквы.</p><div class="number-groups">${table('Los meses · Месяцы', months).replace('<table>', `<button class="story-play" type="button" data-story="${monthsAudioIndex}" data-play-label="Слушать месяцы" aria-label="Слушать месяцы">▶ Слушать месяцы</button><table>`)}${table('Los días de la semana · Дни недели', weekdays).replace('<table>', `<button class="story-play" type="button" data-story="${weekdaysAudioIndex}" data-play-label="Слушать дни недели" aria-label="Слушать дни недели">▶ Слушать дни недели</button><table>`)}</div></article>`);
-  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#calendar"><span class="eyebrow">02 · A1</span><br><span lang="es-ES">Los meses y los días</span></a>');
+  main.insertAdjacentHTML('beforeend', `<article id="calendar"><div class="eyebrow">РАЗДЕЛ 03 · A1</div><h2 lang="es-ES">Los meses y los días de la semana</h2><p class="numbers-intro">Месяцы и дни недели. В испанском их названия пишутся со строчной буквы.</p><div class="number-groups">${table('Los meses · Месяцы', months).replace('<table>', `<button class="story-play" type="button" data-story="${monthsAudioIndex}" data-play-label="Слушать месяцы" aria-label="Слушать месяцы">▶ Слушать месяцы</button><table>`)}${table('Los días de la semana · Дни недели', weekdays).replace('<table>', `<button class="story-play" type="button" data-story="${weekdaysAudioIndex}" data-play-label="Слушать дни недели" aria-label="Слушать дни недели">▶ Слушать дни недели</button><table>`)}</div></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#calendar"><span class="eyebrow">03 · A1</span><br><span lang="es-ES">Los meses y los días</span></a>');
 }
 
 const response = await fetch('./content.json', {cache: 'no-cache'});
 if (!response.ok) throw new Error(`Content request failed: ${response.status}`);
 const content = await response.json();
 render(content.stories);
+renderAlphabet();
 renderNumbers();
 renderCalendar();
 // Keep audio indices stable while placing the learning sections first.
-main.prepend(document.getElementById('numbers'), document.getElementById('calendar'));
+main.prepend(document.getElementById('alphabet'), document.getElementById('numbers'), document.getElementById('calendar'));
 const navigation = document.getElementById('story-nav');
 const heading = navigation.querySelector('strong');
-heading.after(navigation.querySelector('a[href="#numbers"]'), navigation.querySelector('a[href="#calendar"]'));
+heading.after(navigation.querySelector('a[href="#alphabet"]'), navigation.querySelector('a[href="#numbers"]'), navigation.querySelector('a[href="#calendar"]'));
 
 const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
 const readingSections = [...main.querySelectorAll('article[id]')];
