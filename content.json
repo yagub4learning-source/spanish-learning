@@ -4655,6 +4655,269 @@
         "src": "una-tarde-en-valencia.mp3",
         "available": true
       }
+    },
+    {
+      "id": "story-17",
+      "title": "Una cena con amigos",
+      "level": "A1",
+      "es": [
+        "El sábado por la tarde, Lucía va a cenar a casa de su amiga Marta. Marta vive con sus padres y ha preparado albóndigas para todos. Antes de salir, Lucía compra una tarta para el postre.",
+        "Marta abre la puerta. —¡Buenas noches, Lucía! Pasa, estás en tu casa. —¡Hola, Marta! ¿Cómo estás? —Muy bien, gracias. ¿Y tú? —Muy bien también. Gracias por invitarme.",
+        "En el salón, Marta presenta a Lucía a su madre. —Mamá, esta es mi amiga Lucía. Lucía, ella es Ana. —Un placer, Ana. —Igualmente. ¿Cómo está tu familia, Lucía? —Están todos genial, gracias, ¿y la tuya? —También están muy bien.",
+        "A la hora de cenar, Ana pone una fuente grande en la mesa. —¿Qué es esto? —pregunta Lucía. —Son albóndigas caseras. ¿Te gustan las albóndigas? —¡Sí, me encantan! Para mí, un poco más, porfa. Están riquísimas.",
+        "Después de cenar, llega Pablo, el hermano de Marta. Habla de una fiesta que unos amigos van a celebrar el sábado que viene. —¿Vienes con nosotros, Lucía? —Quizás vaya a la fiesta. ¿Puedo ir contigo? —Claro. Quedamos en mi casa y vamos juntos.",
+        "Lucía mira la hora. Ya es tarde y mañana quiere desayunar con Marta. —Me voy a casa. Gracias por la cena. —De nada. Mañana desayunamos en el bar de la esquina, ¿vale? —¡Vale! Hasta mañana por la mañana. —¡Buenas noches!",
+        "A la mañana siguiente, las amigas desayunan juntas. Lucía prueba una tostada con tomate y pide otro café. Antes de despedirse, Marta le dice: —Que tengas un buen día. —Tú también. ¡Nos vemos el sábado!"
+      ],
+      "ru": [
+        "В субботу вечером Лусия идёт ужинать к подруге Марте. Марта живёт с родителями и приготовила для всех фрикадельки. Перед выходом Лусия покупает торт на десерт.",
+        "Марта открывает дверь. — Добрый вечер, Лусия! Заходи, чувствуй себя как дома. — Привет, Марта! Как ты? — Тоже очень хорошо, спасибо. А ты? — Очень хорошо. Спасибо, что пригласила.",
+        "В гостиной Марта знакомит Лусию со своей мамой. — Мам, это моя подруга Лусия. Лусия, это Ана. — Очень приятно, Ана. — Взаимно. Как твоя семья, Лусия? — У всех всё отлично, спасибо. А твоя? — У нас тоже всё очень хорошо.",
+        "К ужину Ана ставит на стол большое блюдо. — Что это? — спрашивает Лусия. — Домашние фрикадельки. Тебе нравятся фрикадельки? — Да, обожаю! Мне ещё немного, пожалуйста. Очень вкусно.",
+        "После ужина приходит Пабло, брат Марты. Он рассказывает о вечеринке, которую их друзья устроят в следующую субботу. — Пойдёшь с нами, Лусия? — Может быть, я пойду на вечеринку. Можно я пойду с тобой? — Конечно. Встретимся у меня и пойдём вместе.",
+        "Лусия смотрит на часы. Уже поздно, а завтра она хочет позавтракать с Мартой. — Я пойду домой. Спасибо за ужин. — Не за что. Завтра позавтракаем в баре на углу, хорошо? — Хорошо! До завтра утром. — Доброй ночи!",
+        "На следующее утро подруги завтракают вместе. Лусия пробует тост с томатом и заказывает ещё один кофе. Перед тем как попрощаться, Марта говорит ей: — Хорошего тебе дня. — И тебе. До встречи в субботу!"
+      ],
+      "vocab": [
+        [
+          "Buenas noches",
+          "добрый вечер / доброй ночи"
+        ],
+        [
+          "¿Cómo estás?",
+          "как ты?"
+        ],
+        [
+          "un placer",
+          "очень приятно"
+        ],
+        [
+          "¿Cómo está tu familia?",
+          "как твоя семья?"
+        ],
+        [
+          "las albóndigas",
+          "фрикадельки"
+        ],
+        [
+          "porfa",
+          "пожалуйста (разговорное)"
+        ],
+        [
+          "quizás vaya a la fiesta",
+          "может быть, я пойду на вечеринку"
+        ],
+        [
+          "ir contigo",
+          "пойти с тобой"
+        ],
+        [
+          "quedar en mi casa",
+          "встретиться у меня дома"
+        ],
+        [
+          "hasta mañana por la mañana",
+          "до завтра утром"
+        ],
+        [
+          "que tengas un buen día",
+          "хорошего тебе дня"
+        ]
+      ],
+      "full_text": {
+        "es": "El sábado por la tarde, Lucía va a cenar a casa de su amiga Marta. Marta vive con sus padres y ha preparado albóndigas para todos. Antes de salir, Lucía compra una tarta para el postre.\n\nMarta abre la puerta. —¡Buenas noches, Lucía! Pasa, estás en tu casa. —¡Hola, Marta! ¿Cómo estás? —Muy bien, gracias. ¿Y tú? —Muy bien también. Gracias por invitarme.\n\nEn el salón, Marta presenta a Lucía a su madre. —Mamá, esta es mi amiga Lucía. Lucía, ella es Ana. —Un placer, Ana. —Igualmente. ¿Cómo está tu familia, Lucía? —Están todos genial, gracias, ¿y la tuya? —También están muy bien.\n\nA la hora de cenar, Ana pone una fuente grande en la mesa. —¿Qué es esto? —pregunta Lucía. —Son albóndigas caseras. ¿Te gustan las albóndigas? —¡Sí, me encantan! Para mí, un poco más, porfa. Están riquísimas.\n\nDespués de cenar, llega Pablo, el hermano de Marta. Habla de una fiesta que unos amigos van a celebrar el sábado que viene. —¿Vienes con nosotros, Lucía? —Quizás vaya a la fiesta. ¿Puedo ir contigo? —Claro. Quedamos en mi casa y vamos juntos.\n\nLucía mira la hora. Ya es tarde y mañana quiere desayunar con Marta. —Me voy a casa. Gracias por la cena. —De nada. Mañana desayunamos en el bar de la esquina, ¿vale? —¡Vale! Hasta mañana por la mañana. —¡Buenas noches!\n\nA la mañana siguiente, las amigas desayunan juntas. Lucía prueba una tostada con tomate y pide otro café. Antes de despedirse, Marta le dice: —Que tengas un buen día. —Tú también. ¡Nos vemos el sábado!",
+        "ru": "В субботу вечером Лусия идёт ужинать к подруге Марте. Марта живёт с родителями и приготовила для всех фрикадельки. Перед выходом Лусия покупает торт на десерт.\n\nМарта открывает дверь. — Добрый вечер, Лусия! Заходи, чувствуй себя как дома. — Привет, Марта! Как ты? — Тоже очень хорошо, спасибо. А ты? — Очень хорошо. Спасибо, что пригласила.\n\nВ гостиной Марта знакомит Лусию со своей мамой. — Мам, это моя подруга Лусия. Лусия, это Ана. — Очень приятно, Ана. — Взаимно. Как твоя семья, Лусия? — У всех всё отлично, спасибо. А твоя? — У нас тоже всё очень хорошо.\n\nК ужину Ана ставит на стол большое блюдо. — Что это? — спрашивает Лусия. — Домашние фрикадельки. Тебе нравятся фрикадельки? — Да, обожаю! Мне ещё немного, пожалуйста. Очень вкусно.\n\nПосле ужина приходит Пабло, брат Марты. Он рассказывает о вечеринке, которую их друзья устроят в следующую субботу. — Пойдёшь с нами, Лусия? — Может быть, я пойду на вечеринку. Можно я пойду с тобой? — Конечно. Встретимся у меня и пойдём вместе.\n\nЛусия смотрит на часы. Уже поздно, а завтра она хочет позавтракать с Мартой. — Я пойду домой. Спасибо за ужин. — Не за что. Завтра позавтракаем в баре на углу, хорошо? — Хорошо! До завтра утром. — Доброй ночи!\n\nНа следующее утро подруги завтракают вместе. Лусия пробует тост с томатом и заказывает ещё один кофе. Перед тем как попрощаться, Марта говорит ей: — Хорошего тебе дня. — И тебе. До встречи в субботу!"
+      },
+      "sentences": [
+        {
+          "es": "El sábado por la tarde, Lucía va a cenar a casa de su amiga Marta.",
+          "ru": "В субботу вечером Лусия идёт ужинать к подруге Марте."
+        },
+        {
+          "es": "Marta vive con sus padres y ha preparado albóndigas para todos.",
+          "ru": "Марта живёт с родителями и приготовила для всех фрикадельки."
+        },
+        {
+          "es": "Antes de salir, Lucía compra una tarta para el postre.",
+          "ru": "Перед выходом Лусия покупает торт на десерт."
+        },
+        {
+          "es": "Marta abre la puerta.",
+          "ru": "Марта открывает дверь."
+        },
+        {
+          "es": "—¡Buenas noches, Lucía! Pasa, estás en tu casa.",
+          "ru": "— Добрый вечер, Лусия! Заходи, чувствуй себя как дома."
+        },
+        {
+          "es": "—¡Hola, Marta! ¿Cómo estás?",
+          "ru": "— Привет, Марта! Как ты?"
+        },
+        {
+          "es": "—Muy bien, gracias. ¿Y tú?",
+          "ru": "— Очень хорошо, спасибо. А ты?"
+        },
+        {
+          "es": "—Muy bien también.",
+          "ru": "— Тоже очень хорошо."
+        },
+        {
+          "es": "Gracias por invitarme.",
+          "ru": "Спасибо, что пригласила."
+        },
+        {
+          "es": "En el salón, Marta presenta a Lucía a su madre.",
+          "ru": "В гостиной Марта знакомит Лусию со своей мамой."
+        },
+        {
+          "es": "—Mamá, esta es mi amiga Lucía.",
+          "ru": "— Мам, это моя подруга Лусия."
+        },
+        {
+          "es": "Lucía, ella es Ana.",
+          "ru": "Лусия, это Ана."
+        },
+        {
+          "es": "—Un placer, Ana.",
+          "ru": "— Очень приятно, Ана."
+        },
+        {
+          "es": "—Igualmente.",
+          "ru": "— Взаимно."
+        },
+        {
+          "es": "¿Cómo está tu familia, Lucía?",
+          "ru": "Как твоя семья, Лусия?"
+        },
+        {
+          "es": "—Están todos genial, gracias, ¿y la tuya?",
+          "ru": "— У всех всё отлично, спасибо. А твоя?"
+        },
+        {
+          "es": "—También están muy bien.",
+          "ru": "— У нас тоже всё очень хорошо."
+        },
+        {
+          "es": "A la hora de cenar, Ana pone una fuente grande en la mesa.",
+          "ru": "К ужину Ана ставит на стол большое блюдо."
+        },
+        {
+          "es": "—¿Qué es esto? —pregunta Lucía.",
+          "ru": "— Что это? — спрашивает Лусия."
+        },
+        {
+          "es": "—Son albóndigas caseras.",
+          "ru": "— Домашние фрикадельки."
+        },
+        {
+          "es": "¿Te gustan las albóndigas?",
+          "ru": "Тебе нравятся фрикадельки?"
+        },
+        {
+          "es": "—¡Sí, me encantan!",
+          "ru": "— Да, обожаю!"
+        },
+        {
+          "es": "Para mí, un poco más, porfa.",
+          "ru": "Мне ещё немного, пожалуйста."
+        },
+        {
+          "es": "Están riquísimas.",
+          "ru": "Очень вкусно."
+        },
+        {
+          "es": "Después de cenar, llega Pablo, el hermano de Marta.",
+          "ru": "После ужина приходит Пабло, брат Марты."
+        },
+        {
+          "es": "Habla de una fiesta que unos amigos van a celebrar el sábado que viene.",
+          "ru": "Он рассказывает о вечеринке, которую их друзья устроят в следующую субботу."
+        },
+        {
+          "es": "—¿Vienes con nosotros, Lucía?",
+          "ru": "— Пойдёшь с нами, Лусия?"
+        },
+        {
+          "es": "—Quizás vaya a la fiesta.",
+          "ru": "— Может быть, я пойду на вечеринку."
+        },
+        {
+          "es": "¿Puedo ir contigo?",
+          "ru": "Можно я пойду с тобой?"
+        },
+        {
+          "es": "—Claro.",
+          "ru": "— Конечно."
+        },
+        {
+          "es": "Quedamos en mi casa y vamos juntos.",
+          "ru": "Встретимся у меня и пойдём вместе."
+        },
+        {
+          "es": "Lucía mira la hora.",
+          "ru": "Лусия смотрит на часы."
+        },
+        {
+          "es": "Ya es tarde y mañana quiere desayunar con Marta.",
+          "ru": "Уже поздно, а завтра она хочет позавтракать с Мартой."
+        },
+        {
+          "es": "—Me voy a casa.",
+          "ru": "— Я пойду домой."
+        },
+        {
+          "es": "Gracias por la cena.",
+          "ru": "Спасибо за ужин."
+        },
+        {
+          "es": "—De nada.",
+          "ru": "— Не за что."
+        },
+        {
+          "es": "Mañana desayunamos en el bar de la esquina, ¿vale?",
+          "ru": "Завтра позавтракаем в баре на углу, хорошо?"
+        },
+        {
+          "es": "—¡Vale!",
+          "ru": "— Хорошо!"
+        },
+        {
+          "es": "Hasta mañana por la mañana.",
+          "ru": "До завтра утром."
+        },
+        {
+          "es": "—¡Buenas noches!",
+          "ru": "— Доброй ночи!"
+        },
+        {
+          "es": "A la mañana siguiente, las amigas desayunan juntas.",
+          "ru": "На следующее утро подруги завтракают вместе."
+        },
+        {
+          "es": "Lucía prueba una tostada con tomate y pide otro café.",
+          "ru": "Лусия пробует тост с томатом и заказывает ещё один кофе."
+        },
+        {
+          "es": "Antes de despedirse, Marta le dice:",
+          "ru": "Перед тем как попрощаться, Марта говорит ей:"
+        },
+        {
+          "es": "—Que tengas un buen día.",
+          "ru": "— Хорошего тебе дня."
+        },
+        {
+          "es": "—Tú también.",
+          "ru": "— И тебе."
+        },
+        {
+          "es": "¡Nos vemos el sábado!",
+          "ru": "До встречи в субботу!"
+        }
+      ],
+      "audio": {
+        "src": "una-cena-con-amigos.mp3",
+        "available": false
+      }
     }
   ],
   "numbers": {
