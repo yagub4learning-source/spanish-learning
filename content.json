@@ -4918,6 +4918,205 @@
         "src": "una-cena-con-amigos.mp3",
         "available": false
       }
+    },
+    {
+      "id": "story-18",
+      "title": "Una tarde en la piscina",
+      "level": "A1",
+      "es": [
+        "Hoy es sábado y hace calor. Marta y su hija Alba van a pasar la tarde en la piscina municipal. —¿Vamos en coche? —pregunta Alba. —No me gusta conducir por el centro. Vamos en autobús.",
+        "En la parada, Alba mira el horario. —¿Cuál es la siguiente parada? —La piscina municipal —responde Marta. Bajan del autobús y caminan hasta la entrada.",
+        "Allí está Inés, una amiga de Marta, con su hijo Leo. —¡Hola, guapa! —dice Marta. —¡Hola! Qué alegría veros. Inés y Marta se abrazan. Los niños entran juntos en la piscina.",
+        "Después de nadar, todos tienen hambre. Son las dos y media y van al restaurante de al lado. —Buenas tardes. Quería pedir una paella para dos, por favor. —Y dos coca-colas para los niños —añade Inés.",
+        "—Soy intolerante a la lactosa. ¿La paella lleva leche? —Por supuesto que no. Lleva arroz, pollo y verduras. —Perfecto. A mí me encanta la sandía. ¿Tenéis? —Sí, y también tenemos melón. —Entonces, un poco de cada fruta, por favor.",
+        "Mientras esperan la comida, Marta busca el número de Inés en su móvil. —¿Cuál es tu número de teléfono? He cambiado de móvil. —Mi número de teléfono es el seis uno dos, tres cuatro cinco, seis siete ocho. Marta lo apunta para quedar otro día.",
+        "Después de comer, los niños vuelven a la piscina. Al final de la tarde, Inés las lleva a casa en coche. —Gracias por traernos. ¡Hasta pronto! —¡Hasta el sábado!"
+      ],
+      "ru": [
+        "Сегодня суббота, и жарко. Марта и её дочь Альба собираются провести день в муниципальном бассейне. — Поедем на машине? — спрашивает Альба. — Мне не нравится водить машину по центру. Поедем на автобусе.",
+        "На остановке Альба смотрит расписание. — Какая следующая остановка? — Муниципальный бассейн, — отвечает Марта. Они выходят из автобуса и идут ко входу.",
+        "Там их ждёт Инес, подруга Марты, со своим сыном Лео. — Привет, красотка! — говорит Марта. — Привет! Как я рада вас видеть. Инес и Марта обнимаются. Дети вместе заходят в бассейн.",
+        "После плавания все проголодались. Сейчас половина третьего, и они идут в соседний ресторан. — Добрый день. Я хотела бы заказать паэлью на двоих, пожалуйста. — И две колы для детей, — добавляет Инес.",
+        "— У меня непереносимость лактозы. В паэлье есть молоко? — Конечно, нет. В ней рис, курица и овощи. — Отлично. Я обожаю арбуз. У вас есть? — Да, и дыня тоже есть. — Тогда немного каждого фрукта, пожалуйста.",
+        "Пока они ждут еду, Марта ищет номер Инес в телефоне. — Какой у тебя номер телефона? Я сменила мобильный. — Мой номер телефона: шесть один два, три четыре пять, шесть семь восемь. Марта записывает его, чтобы встретиться в другой день.",
+        "После еды дети возвращаются в бассейн. В конце дня Инес отвозит их домой на машине. — Спасибо, что подвезла нас. До скорого! — До субботы!"
+      ],
+      "vocab": [
+        [
+          "no me gusta conducir",
+          "мне не нравится водить машину"
+        ],
+        [
+          "la siguiente parada",
+          "следующая остановка"
+        ],
+        [
+          "¡Hola, guapa!",
+          "привет, красотка! (обращение к подруге)"
+        ],
+        [
+          "Son las dos y media.",
+          "Сейчас половина третьего."
+        ],
+        [
+          "Quería pedir…",
+          "Я хотел(а) бы заказать…"
+        ],
+        [
+          "Soy intolerante a la lactosa.",
+          "У меня непереносимость лактозы."
+        ],
+        [
+          "Por supuesto que no.",
+          "Конечно, нет."
+        ],
+        [
+          "Me encanta la sandía.",
+          "Я обожаю арбуз."
+        ],
+        [
+          "¿Cuál es tu número de teléfono?",
+          "Какой у тебя номер телефона?"
+        ],
+        [
+          "Mi número de teléfono es…",
+          "Мой номер телефона…"
+        ],
+        [
+          "quedar otro día",
+          "встретиться в другой день"
+        ]
+      ],
+      "full_text": {
+        "es": "Hoy es sábado y hace calor. Marta y su hija Alba van a pasar la tarde en la piscina municipal. —¿Vamos en coche? —pregunta Alba. —No me gusta conducir por el centro. Vamos en autobús.\n\nEn la parada, Alba mira el horario. —¿Cuál es la siguiente parada? —La piscina municipal —responde Marta. Bajan del autobús y caminan hasta la entrada.\n\nAllí está Inés, una amiga de Marta, con su hijo Leo. —¡Hola, guapa! —dice Marta. —¡Hola! Qué alegría veros. Inés y Marta se abrazan. Los niños entran juntos en la piscina.\n\nDespués de nadar, todos tienen hambre. Son las dos y media y van al restaurante de al lado. —Buenas tardes. Quería pedir una paella para dos, por favor. —Y dos coca-colas para los niños —añade Inés.\n\n—Soy intolerante a la lactosa. ¿La paella lleva leche? —Por supuesto que no. Lleva arroz, pollo y verduras. —Perfecto. A mí me encanta la sandía. ¿Tenéis? —Sí, y también tenemos melón. —Entonces, un poco de cada fruta, por favor.\n\nMientras esperan la comida, Marta busca el número de Inés en su móvil. —¿Cuál es tu número de teléfono? He cambiado de móvil. —Mi número de teléfono es el seis uno dos, tres cuatro cinco, seis siete ocho. Marta lo apunta para quedar otro día.\n\nDespués de comer, los niños vuelven a la piscina. Al final de la tarde, Inés las lleva a casa en coche. —Gracias por traernos. ¡Hasta pronto! —¡Hasta el sábado!",
+        "ru": "Сегодня суббота, и жарко. Марта и её дочь Альба собираются провести день в муниципальном бассейне. — Поедем на машине? — спрашивает Альба. — Мне не нравится водить машину по центру. Поедем на автобусе.\n\nНа остановке Альба смотрит расписание. — Какая следующая остановка? — Муниципальный бассейн, — отвечает Марта. Они выходят из автобуса и идут ко входу.\n\nТам их ждёт Инес, подруга Марты, со своим сыном Лео. — Привет, красотка! — говорит Марта. — Привет! Как я рада вас видеть. Инес и Марта обнимаются. Дети вместе заходят в бассейн.\n\nПосле плавания все проголодались. Сейчас половина третьего, и они идут в соседний ресторан. — Добрый день. Я хотела бы заказать паэлью на двоих, пожалуйста. — И две колы для детей, — добавляет Инес.\n\n— У меня непереносимость лактозы. В паэлье есть молоко? — Конечно, нет. В ней рис, курица и овощи. — Отлично. Я обожаю арбуз. У вас есть? — Да, и дыня тоже есть. — Тогда немного каждого фрукта, пожалуйста.\n\nПока они ждут еду, Марта ищет номер Инес в телефоне. — Какой у тебя номер телефона? Я сменила мобильный. — Мой номер телефона: шесть один два, три четыре пять, шесть семь восемь. Марта записывает его, чтобы встретиться в другой день.\n\nПосле еды дети возвращаются в бассейн. В конце дня Инес отвозит их домой на машине. — Спасибо, что подвезла нас. До скорого! — До субботы!"
+      },
+      "sentences": [
+        {
+          "es": "Hoy es sábado y hace calor.",
+          "ru": "Сегодня суббота, и жарко."
+        },
+        {
+          "es": "Marta y su hija Alba van a pasar la tarde en la piscina municipal.",
+          "ru": "Марта и её дочь Альба собираются провести день в муниципальном бассейне."
+        },
+        {
+          "es": "—¿Vamos en coche? —pregunta Alba.",
+          "ru": "— Поедем на машине? — спрашивает Альба."
+        },
+        {
+          "es": "—No me gusta conducir por el centro. Vamos en autobús.",
+          "ru": "— Мне не нравится водить машину по центру. Поедем на автобусе."
+        },
+        {
+          "es": "En la parada, Alba mira el horario.",
+          "ru": "На остановке Альба смотрит расписание."
+        },
+        {
+          "es": "—¿Cuál es la siguiente parada?",
+          "ru": "— Какая следующая остановка?"
+        },
+        {
+          "es": "—La piscina municipal —responde Marta.",
+          "ru": "— Муниципальный бассейн, — отвечает Марта."
+        },
+        {
+          "es": "Bajan del autobús y caminan hasta la entrada.",
+          "ru": "Они выходят из автобуса и идут ко входу."
+        },
+        {
+          "es": "Allí está Inés, una amiga de Marta, con su hijo Leo.",
+          "ru": "Там их ждёт Инес, подруга Марты, со своим сыном Лео."
+        },
+        {
+          "es": "—¡Hola, guapa! —dice Marta.",
+          "ru": "— Привет, красотка! — говорит Марта."
+        },
+        {
+          "es": "—¡Hola! Qué alegría veros.",
+          "ru": "— Привет! Как я рада вас видеть."
+        },
+        {
+          "es": "Inés y Marta se abrazan.",
+          "ru": "Инес и Марта обнимаются."
+        },
+        {
+          "es": "Los niños entran juntos en la piscina.",
+          "ru": "Дети вместе заходят в бассейн."
+        },
+        {
+          "es": "Después de nadar, todos tienen hambre.",
+          "ru": "После плавания все проголодались."
+        },
+        {
+          "es": "Son las dos y media y van al restaurante de al lado.",
+          "ru": "Сейчас половина третьего, и они идут в соседний ресторан."
+        },
+        {
+          "es": "—Buenas tardes. Quería pedir una paella para dos, por favor.",
+          "ru": "— Добрый день. Я хотела бы заказать паэлью на двоих, пожалуйста."
+        },
+        {
+          "es": "—Y dos coca-colas para los niños —añade Inés.",
+          "ru": "— И две колы для детей, — добавляет Инес."
+        },
+        {
+          "es": "—Soy intolerante a la lactosa. ¿La paella lleva leche?",
+          "ru": "— У меня непереносимость лактозы. В паэлье есть молоко?"
+        },
+        {
+          "es": "—Por supuesto que no. Lleva arroz, pollo y verduras.",
+          "ru": "— Конечно, нет. В ней рис, курица и овощи."
+        },
+        {
+          "es": "—Perfecto. A mí me encanta la sandía. ¿Tenéis?",
+          "ru": "— Отлично. Я обожаю арбуз. У вас есть?"
+        },
+        {
+          "es": "—Sí, y también tenemos melón.",
+          "ru": "— Да, и дыня тоже есть."
+        },
+        {
+          "es": "—Entonces, un poco de cada fruta, por favor.",
+          "ru": "— Тогда немного каждого фрукта, пожалуйста."
+        },
+        {
+          "es": "Mientras esperan la comida, Marta busca el número de Inés en su móvil.",
+          "ru": "Пока они ждут еду, Марта ищет номер Инес в телефоне."
+        },
+        {
+          "es": "—¿Cuál es tu número de teléfono? He cambiado de móvil.",
+          "ru": "— Какой у тебя номер телефона? Я сменила мобильный."
+        },
+        {
+          "es": "—Mi número de teléfono es el seis uno dos, tres cuatro cinco, seis siete ocho.",
+          "ru": "— Мой номер телефона: шесть один два, три четыре пять, шесть семь восемь."
+        },
+        {
+          "es": "Marta lo apunta para quedar otro día.",
+          "ru": "Марта записывает его, чтобы встретиться в другой день."
+        },
+        {
+          "es": "Después de comer, los niños vuelven a la piscina.",
+          "ru": "После еды дети возвращаются в бассейн."
+        },
+        {
+          "es": "Al final de la tarde, Inés las lleva a casa en coche.",
+          "ru": "В конце дня Инес отвозит их домой на машине."
+        },
+        {
+          "es": "—Gracias por traernos. ¡Hasta pronto!",
+          "ru": "— Спасибо, что подвезла нас. До скорого!"
+        },
+        {
+          "es": "—¡Hasta el sábado!",
+          "ru": "— До субботы!"
+        }
+      ],
+      "audio": {
+        "src": "una-tarde-en-la-piscina.mp3",
+        "available": false
+      }
     }
   ],
   "numbers": {
