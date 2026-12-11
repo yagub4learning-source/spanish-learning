@@ -4,7 +4,192 @@
     "title": "Рестораны, кафе и бары",
     "es": "En el restaurante, en la cafetería",
     "situations": [
-      "Забронировать столик",
+      {
+        "title": "Забронировать столик",
+        "content": {
+          "vocabulary": [
+            {
+              "es": "reservar",
+              "ru": "бронировать, резервировать"
+            },
+            {
+              "es": "la reserva",
+              "ru": "бронь, бронирование"
+            },
+            {
+              "es": "la mesa",
+              "ru": "столик"
+            },
+            {
+              "es": "para dos",
+              "ru": "на двоих"
+            },
+            {
+              "es": "esta noche",
+              "ru": "сегодня вечером"
+            },
+            {
+              "es": "a las nueve",
+              "ru": "в девять часов"
+            },
+            {
+              "es": "¿A nombre de quién?",
+              "ru": "На чьё имя?"
+            },
+            {
+              "es": "tener disponibilidad",
+              "ru": "иметь свободные места"
+            },
+            {
+              "es": "estar completo",
+              "ru": "быть полностью занятым, не иметь свободных мест"
+            },
+            {
+              "es": "la terraza",
+              "ru": "терраса"
+            }
+          ],
+          "phrases": [
+            {
+              "es": "Quería reservar una mesa para dos.",
+              "ru": "Я хотел(а) бы забронировать столик на двоих."
+            },
+            {
+              "es": "¿Tenéis mesa para esta noche?",
+              "ru": "У вас есть столик на сегодня вечером?"
+            },
+            {
+              "es": "¿A qué hora tenéis disponibilidad?",
+              "ru": "На какое время у вас есть свободные места?"
+            },
+            {
+              "es": "Para las nueve, si puede ser.",
+              "ru": "На девять, если можно."
+            },
+            {
+              "es": "¿Puede ser en la terraza?",
+              "ru": "Можно на террасе?"
+            },
+            {
+              "es": "La reserva está a nombre de Iván.",
+              "ru": "Бронь на имя Ивана."
+            },
+            {
+              "es": "¿Me confirmas la reserva, por favor?",
+              "ru": "Подтвердите бронь, пожалуйста."
+            }
+          ],
+          "understand": [
+            {
+              "es": "¿Para cuántas personas?",
+              "ru": "На сколько человек?"
+            },
+            {
+              "es": "¿A qué hora?",
+              "ru": "На какое время?"
+            },
+            {
+              "es": "¿A nombre de quién?",
+              "ru": "На чьё имя?"
+            },
+            {
+              "es": "¿Preferís dentro o en la terraza?",
+              "ru": "Вы предпочитаете внутри или на террасе?"
+            },
+            {
+              "es": "Lo siento, estamos completos a esa hora.",
+              "ru": "Извините, на это время все столики заняты."
+            },
+            {
+              "es": "Os esperamos a las nueve.",
+              "ru": "Будем ждать вас в девять."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "Cliente",
+              "es": "Buenas tardes. Quería reservar una mesa para dos para este sábado.",
+              "ru": "Добрый вечер. Я хотел(а) бы забронировать столик на двоих на эту субботу."
+            },
+            {
+              "speaker": "Restaurante",
+              "es": "Claro. ¿A qué hora?",
+              "ru": "Конечно. На какое время?"
+            },
+            {
+              "speaker": "Cliente",
+              "es": "¿Tenéis disponibilidad a las nueve?",
+              "ru": "У вас есть свободные места на девять?"
+            },
+            {
+              "speaker": "Restaurante",
+              "es": "Sí, tenemos una mesa a las nueve. ¿Preferís dentro o en la terraza?",
+              "ru": "Да, у нас есть столик на девять. Вы предпочитаете внутри или на террасе?"
+            },
+            {
+              "speaker": "Cliente",
+              "es": "En la terraza, si hace buen tiempo.",
+              "ru": "На террасе, если будет хорошая погода."
+            },
+            {
+              "speaker": "Restaurante",
+              "es": "Perfecto. ¿A nombre de quién hago la reserva?",
+              "ru": "Хорошо. На чьё имя оформить бронь?"
+            },
+            {
+              "speaker": "Cliente",
+              "es": "A nombre de Iván Petrov.",
+              "ru": "На имя Ивана Петрова."
+            },
+            {
+              "speaker": "Restaurante",
+              "es": "De acuerdo. Os esperamos este sábado a las nueve.",
+              "ru": "Хорошо. Будем ждать вас в эту субботу в девять."
+            },
+            {
+              "speaker": "Cliente",
+              "es": "Muchas gracias. Hasta el sábado.",
+              "ru": "Большое спасибо. До субботы."
+            },
+            {
+              "speaker": "Restaurante",
+              "es": "Hasta luego.",
+              "ru": "До свидания."
+            }
+          ],
+          "roleplay": "Разыграй разговор по телефону: ты звонишь в ресторан и бронируешь столик на троих на завтра в половине десятого. Попроси столик внутри. Собеседник задаёт вопросы о времени, количестве гостей и имени для брони.",
+          "unexpected": [
+            {
+              "situation": "На нужное время мест нет.",
+              "es": "Lo siento, a las nueve estamos completos. ¿Os viene bien a las nueve y media?",
+              "ru": "Извините, на девять мест нет. Вам подойдёт половина десятого?",
+              "reply_es": "Sí, a las nueve y media está bien.",
+              "reply_ru": "Да, половина десятого подходит."
+            },
+            {
+              "situation": "Свободно только внутри.",
+              "es": "En la terraza no nos queda sitio, pero tenemos mesa dentro.",
+              "ru": "На террасе мест не осталось, но есть столик внутри.",
+              "reply_es": "De acuerdo, reservadnos una mesa dentro, por favor.",
+              "reply_ru": "Хорошо, забронируйте нам столик внутри, пожалуйста."
+            },
+            {
+              "situation": "Ресторан уточняет контактный номер.",
+              "es": "¿Me das un número de teléfono de contacto?",
+              "ru": "Продиктуете контактный номер телефона?",
+              "reply_es": "Sí, ahora te lo digo: seis, uno, dos, tres, cuatro, cinco, seis, siete, ocho.",
+              "reply_ru": "Да, сейчас продиктую: шесть, один, два, три, четыре, пять, шесть, семь, восемь."
+            },
+            {
+              "situation": "Нужно перенести бронь.",
+              "es": "¿Podríamos cambiar la reserva a las diez?",
+              "ru": "Можно перенести бронь на десять?",
+              "reply_es": "Un momento, miro si tenemos disponibilidad.",
+              "reply_ru": "Секунду, проверю, есть ли свободные места."
+            }
+          ]
+        }
+      },
       "Заказать еду и напитки",
       "Попросить меню",
       "Уточнить состав блюда",
