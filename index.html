@@ -92,6 +92,453 @@ body{padding-bottom:150px}.audio{display:none}.player-dock{position:fixed;bottom
 
 <aside id="story-selection-menu" class="story-selection-menu" aria-label="Информация о выделенном слове" hidden><div class="story-selection-heading"><span class="story-selection-text" lang="es-ES"></span><button type="button" class="story-selection-close" aria-label="Закрыть поп-ап">×</button></div><div class="story-selection-actions"><button type="button" class="dictionary-button">Значение</button></div><section class="dictionary-results" aria-live="polite" hidden></section><p class="dictionary-status" role="status"></p></aside>
 <script>
+document.getElementById('pronunciation-search').addEventListener('submit', event => {
+  event.preventDefault();
+  const query = document.getElementById('pronunciation-query').value.trim();
+  if (!query) return;
+  const url = `https://youglish.com/pronounce/${encodeURIComponent(query)}/spanish`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+(async () => {
+try {
+const dockPlayer = document.getElementById('fixed-audio');
+const title = document.getElementById('player-title');
+const note = document.getElementById('player-note');
+const main = document.getElementById('stories');
+const AUDIO_CACHE_VERSION = 'c6762d8f';
+const versionedAudioURL = src => `${src}${src.includes('?') ? '&' : '?'}v=${AUDIO_CACHE_VERSION}`;
+
+let stories = [], activeStory = -1;
+const sentencePlayer = new Audio();
+window.addEventListener('learningsectionchange', event => { if (event.detail !== 'text-panel') stopSentenceAudio(); });
+let sentencePlayButton = null;
+function stopSentenceAudio() {
+  sentencePlayer.pause();
+  if (sentencePlayButton) {
+    sentencePlayButton.textContent = '▶';
+    sentencePlayButton.setAttribute('aria-label', 'Слушать предложение');
+    sentencePlayButton.setAttribute('aria-pressed', 'false');
+  }
+  sentencePlayButton = null;
+}
+sentencePlayer.addEventListener('ended', stopSentenceAudio);
+dockPlayer.addEventListener('play', stopSentenceAudio);
+
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function selectStory(index) {
+  if (activeStory === index) return;
+  activeStory = index;
+  dockPlayer.pause();
+  dockPlayer.src = versionedAudioURL(stories[index].audio.src);
+  title.textContent = stories[index].title;
+  dockPlayer.setAttribute('aria-label', title.textContent);
+  dockPlayer.load();
+  note.textContent = '';
+  updateButtons();
+}
+function updateButtons() {
+  document.querySelectorAll('.story-play:not(:disabled)').forEach(button => {
+    const playing = Number(button.dataset.story) === activeStory && !dockPlayer.paused;
+    button.textContent = playing ? 'Ⅱ Пауза' : '▶ ' + (button.dataset.playLabel || (stories[Number(button.dataset.story)].audio.src === 'numbers.mp3' ? 'Слушать числа' : 'Слушать рассказ'));
+    button.setAttribute('aria-label', playing ? 'Пауза' : (button.dataset.playLabel || 'Слушать рассказ'));
+  });
+}
+function render(data) {
+  if (!Array.isArray(data) || !data.length || data.some(s => !s.title || !Array.isArray(s.es) || !Array.isArray(s.sentences) || !Array.isArray(s.vocab) || !s.audio)) throw new Error('Invalid stories');
+  dockPlayer.pause(); activeStory = -1; stories = data;
+  document.getElementById('story-nav').innerHTML = '<strong>ВЫБЕРИ ИСТОРИЮ</strong>' + stories.map((s,i) => `<a href="#story-${i+1}"><span class="eyebrow">${String(i+3).padStart(2,'0')}</span><br><span lang="es-ES">${escapeHTML(s.title)}</span></a>`).join('');
+  main.innerHTML = stories.map((s,i) => {
+    const turns = s.dialogue_turns || [];
+    const translationId = `translation-${i}`;
+    const sentenceHTML = index => {
+      const pair = s.sentences[index];
+      return `<span role="button" tabindex="0" class="sentence-toggle" lang="es-ES" data-sentence-audio="${escapeHTML(pair.audio || '')}" data-translation="${escapeHTML(pair.ru)}" aria-expanded="false" aria-controls="${translationId}" title="Нажми, чтобы увидеть перевод">${escapeHTML(pair.es)}</span>`;
+    };
+    let cursor = 0, chunks = [];
+    while (cursor < s.sentences.length) {
+      const turn = turns.find(([start]) => start === cursor);
+      if (turn) {
+        const indices = Array.from({length:turn[1]-turn[0]+1}, (_, offset) => cursor+offset);
+        chunks.push('<span class="dialogue-turn">' + indices.map(sentenceHTML).join(' ') + '</span>');
+        cursor = turn[1]+1;
+      } else {
+        chunks.push(sentenceHTML(cursor++));
+      }
+    }
+    const paragraphs = '<div class="sentence-paragraph"><p class="flowing-paragraph">' + chunks.join(' ') + `</p><span id="${translationId}" class="sentence-translation" lang="ru" aria-live="polite" hidden></span></div>`;
+    return `<article id="story-${i+1}"><div class="eyebrow">ИСТОРИЯ ${String(i+3).padStart(2,'0')}</div><h2 lang="es-ES">${escapeHTML(s.title)}</h2><button class="story-play" type="button" data-story="${i}" ${s.audio.available ? '' : 'disabled'}>${s.audio.available ? '▶ Слушать рассказ' : 'Аудио скоро'}</button><p class="reading-tip">Нажми на предложение, чтобы увидеть перевод. Нажми в любое место, чтобы скрыть.</p><div class="spanish" lang="es-ES">${paragraphs}</div></article>`;
+  }).join('');
+  const first = stories.findIndex(s => s.audio.available);
+  if (first >= 0) selectStory(first);
+}
+function positionTranslation(sentence, translation) {
+  const paragraph = sentence.closest('.sentence-paragraph');
+  const bounds = paragraph.getBoundingClientRect();
+  const lines = sentence.getClientRects();
+  const lastLine = lines[lines.length - 1];
+  translation.style.top = `${lastLine.bottom - bounds.top + 6}px`;
+  translation.style.left = '0px';
+}
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.sentence-toggle[aria-expanded="true"]').forEach(sentence => {
+    positionTranslation(sentence, sentence.closest('.sentence-paragraph').querySelector('.sentence-translation'));
+  });
+});
+main.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    stopSentenceAudio();
+    main.querySelectorAll('.sentence-translation').forEach(item => item.hidden = true);
+    main.querySelectorAll('.sentence-toggle').forEach(item => item.setAttribute('aria-expanded', 'false'));
+  }
+});
+main.addEventListener('keydown', event => {
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.sentence-toggle')) {
+    event.preventDefault();
+    event.target.click();
+  }
+});
+main.addEventListener('click', async event => {
+  const clipButton = event.target.closest('.sentence-play');
+  if (clipButton) {
+    const wasPlaying = sentencePlayButton === clipButton && !sentencePlayer.paused;
+    stopSentenceAudio();
+    if (wasPlaying) return;
+    dockPlayer.pause();
+    sentencePlayButton = clipButton;
+    sentencePlayer.src = versionedAudioURL(clipButton.dataset.src);
+    clipButton.textContent = 'Ⅱ';
+    clipButton.setAttribute('aria-label', 'Пауза');
+    clipButton.setAttribute('aria-pressed', 'true');
+    const popup = clipButton.closest('.sentence-translation');
+    popup.querySelector('.sentence-audio-error')?.remove();
+    try { await sentencePlayer.play(); }
+    catch (error) {
+      if (sentencePlayButton !== clipButton) return;
+      stopSentenceAudio();
+      const message = document.createElement('span');
+      message.className = 'sentence-audio-error';
+      message.setAttribute('role', 'status');
+      message.textContent = 'Не удалось включить аудио. Попробуй ещё раз.';
+      popup.append(message);
+    }
+    return;
+  }
+  const sentence = event.target.closest('.sentence-toggle');
+  if (sentence) {
+    const paragraph = sentence.closest('.sentence-paragraph');
+    const translation = paragraph.querySelector('.sentence-translation');
+    const shouldOpen = sentence.getAttribute('aria-expanded') !== 'true';
+    paragraph.querySelectorAll('.sentence-toggle').forEach(item => item.setAttribute('aria-expanded', 'false'));
+    sentence.setAttribute('aria-expanded', String(shouldOpen));
+    stopSentenceAudio();
+    translation.replaceChildren();
+    if (shouldOpen) {
+      if (sentence.dataset.sentenceAudio) {
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.className = 'sentence-play';
+        play.dataset.src = sentence.dataset.sentenceAudio;
+        play.textContent = '▶';
+        play.setAttribute('aria-label', 'Слушать предложение');
+        play.setAttribute('aria-pressed', 'false');
+        translation.append(play);
+      }
+      translation.append(document.createTextNode(sentence.dataset.translation));
+    }
+
+    translation.hidden = !shouldOpen;
+    if (shouldOpen) positionTranslation(sentence, translation);
+    return;
+  }
+  const button = event.target.closest('.story-play:not(:disabled)');
+  if (!button) return;
+  selectStory(Number(button.dataset.story));
+  if (dockPlayer.paused) dockPlayer.play().catch(() => { note.textContent = 'Нажми воспроизведение в нижнем плеере.'; });
+  else dockPlayer.pause();
+});
+document.addEventListener('click', event => {
+  if (event.target.closest('.sentence-toggle, .sentence-play')) return;
+  const openTranslations = document.querySelectorAll('.sentence-translation:not([hidden])');
+  if (!openTranslations.length) return;
+  openTranslations.forEach(item => item.hidden = true);
+  document.querySelectorAll('.sentence-toggle[aria-expanded="true"]').forEach(item => item.setAttribute('aria-expanded', 'false'));
+  stopSentenceAudio();
+});
+['play','pause','ended'].forEach(event => dockPlayer.addEventListener(event, updateButtons));
+dockPlayer.addEventListener('error', () => { note.textContent = 'Аудиофайл пока недоступен.'; });
+
+function renderAlphabet() {
+  const alphabetAudioIndex = stories.length;
+  stories.push({title:'Spanish alphabet',audio:{src:'spanish-alphabet.mp3',available:true}});
+  const letters = [
+    ['A a','a','amigo','амиго'],['B b','be','boca','бока'],['C c','ce','cielo','θьело'],
+    ['D d','de','día','диа'],['E e','e','mesa','меса'],['F f','efe','foto','фото'],
+    ['G g','ge','gente','хенте'],['H h','hache','hola','ола'],['I i','i','isla','исла'],
+    ['J j','jota','jamón','хамон'],['K k','ka','kilo','кило'],['L l','ele','libro','либро'],
+    ['M m','eme','mano','мано'],['N n','ene','noche','ноче'],['Ñ ñ','eñe','niño','ниньо'],
+    ['O o','o','ocho','очо'],['P p','pe','pan','пан'],['Q q','cu','queso','кесо'],
+    ['R r','erre','pero','перо'],['S s','ese','sí','си'],['T t','te','tarde','тарде'],
+    ['U u','u','uno','уно'],['V v','uve','vaso','басо'],['W w','uve doble','web','уэб'],
+    ['X x','equis','taxi','такси'],['Y y','ye','yo','йо'],['Z z','zeta','zapato','θапато']
+  ];
+  const rows = letters.map(([letter,name,example,approx]) => `<tr><td lang="es-ES">${letter}</td><td lang="es-ES">${name}</td><td><span lang="es-ES">${example}</span> <span lang="ru">— ${approx}</span></td></tr>`).join('');
+  main.insertAdjacentHTML('beforeend', `<article id="alphabet"><div class="eyebrow">РАЗДЕЛ 01 · A1</div><h2>Spanish alphabet</h2><button class="story-play" type="button" data-story="${alphabetAudioIndex}" data-play-label="Слушать алфавит" aria-label="Слушать испанский алфавит">▶ Слушать алфавит</button><p class="numbers-intro">В испанском алфавите 27 букв. В таблице — название каждой буквы и пример её звучания в слове; русская запись приблизительная.</p><div class="alphabet-table-wrap"><table class="alphabet-table"><thead><tr><th scope="col">БУКВА</th><th scope="col">НАЗВАНИЕ</th><th scope="col">ПРИМЕР · ПРИМЕРНОЕ ЗВУЧАНИЕ</th></tr></thead><tbody>${rows}</tbody></table></div><div class="alphabet-note"><p><strong>Обрати внимание:</strong> <span lang="es-ES">h</span> не произносится; <span lang="es-ES">ñ</span> — отдельная буква; <span lang="es-ES">ch</span> и <span lang="es-ES">ll</span> — сочетания букв.</p><p>В Испании <span lang="es-ES">c</span> перед <span lang="es-ES">e, i</span> и <span lang="es-ES">z</span> обычно звучат как межзубный [θ]. Буквы <span lang="es-ES">b</span> и <span lang="es-ES">v</span> обозначают один и тот же звук.</p><p>Название <span lang="es-ES">ye</span> также часто называют <span lang="es-ES">i griega</span>. Для <span lang="es-ES">rr</span> и <span lang="es-ES">r</span> в начале слова произноси раскатистое «р».</p></div></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#alphabet"><span class="eyebrow">01 · A1</span><br><span>Spanish alphabet</span></a>');
+}
+
+function renderNumbers() {
+  const numbersAudioIndex = stories.length;
+  stories.push(content.numbers);
+  const extendedNumbersAudioIndex = stories.length;
+  stories.push(content.numbers.extendedAudio);
+  const word = n => content.numbers.entries[n-1];
+  const groups = Array.from({length:10}, (_,group) => {
+    const start = group*10+1;
+    const rows = Array.from({length:10}, (_,offset) => {
+      const n = start+offset;
+      return `<tr><td>${n}</td><td lang="es-ES">${word(n)}</td></tr>`;
+    }).join('');
+    return `<div class="number-group"><table><caption>${start}–${start+9}</caption><thead><tr><th scope="col">ЧИСЛО</th><th scope="col">ESPAÑOL</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }).join('');
+  const largerRows = content.numbers.largerEntries.map(([n, spelling]) => `<tr><td>${n}</td><td lang="es-ES">${spelling}</td></tr>`).join('');
+  const largerGroup = `<div class="number-group"><table><caption>Las centenas y mil · Сотни и тысяча</caption><thead><tr><th scope="col">ЧИСЛО</th><th scope="col">ESPAÑOL</th></tr></thead><tbody>${largerRows}</tbody></table></div>`;
+  main.insertAdjacentHTML('beforeend', `<article id="numbers"><div class="eyebrow">РАЗДЕЛ 02 · A1</div><h2 lang="es-ES">Los números: 1–1000</h2><button class="story-play" type="button" data-story="${numbersAudioIndex}" data-play-label="Слушать числа 1–100" aria-label="Слушать числа от 1 до 100">▶ Слушать числа 1–100</button> <button class="story-play" type="button" data-story="${extendedNumbersAudioIndex}" data-play-label="Слушать числа 100–1000" aria-label="Слушать числа от 100 до 1000">▶ Слушать числа 100–1000</button><p class="numbers-intro">Числа от 1 до 1000 · В таблице ниже — новые формы сотен и тысячи; 100 (cien) уже есть в списке выше.</p><div class="number-groups">${groups}${largerGroup}</div><p class="numbers-intro">Чтобы составить число, добавь знакомое число: <span lang="es-ES">ciento quince</span> — 115, <span lang="es-ES">ciento cuarenta y nueve</span> — 149. Например, 249 — <span lang="es-ES">doscientos cuarenta y nueve</span>.</p></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#numbers"><span class="eyebrow">02 · A1</span><br><span lang="es-ES">Los números: 1–1000</span></a>');
+}
+
+
+function renderCalendar() {
+  const monthsAudioIndex = stories.length;
+  stories.push(content.calendar.months);
+  const weekdaysAudioIndex = stories.length;
+  stories.push(content.calendar.weekdays);
+  const months = content.calendar.months.entries;
+  const weekdays = content.calendar.weekdays.entries;
+  const table = (caption, entries) => `<div class="calendar-group"><table><caption lang="es-ES">${caption}</caption><thead><tr><th scope="col">ESPAÑOL</th><th scope="col">РУССКИЙ</th></tr></thead><tbody>${entries.map(([es,ru]) => `<tr><td lang="es-ES">${es}</td><td lang="ru">${ru}</td></tr>`).join('')}</tbody></table></div>`;
+  main.insertAdjacentHTML('beforeend', `<article id="calendar"><div class="eyebrow">РАЗДЕЛ 03 · A1</div><h2 lang="es-ES">Los meses y los días de la semana</h2><p class="numbers-intro">Месяцы и дни недели. В испанском их названия пишутся со строчной буквы.</p><div class="number-groups">${table('Los meses · Месяцы', months).replace('<table>', `<button class="story-play" type="button" data-story="${monthsAudioIndex}" data-play-label="Слушать месяцы" aria-label="Слушать месяцы">▶ Слушать месяцы</button><table>`)}${table('Los días de la semana · Дни недели', weekdays).replace('<table>', `<button class="story-play" type="button" data-story="${weekdaysAudioIndex}" data-play-label="Слушать дни недели" aria-label="Слушать дни недели">▶ Слушать дни недели</button><table>`)}</div></article>`);
+  document.getElementById('story-nav').insertAdjacentHTML('beforeend', '<a href="#calendar"><span class="eyebrow">03 · A1</span><br><span lang="es-ES">Los meses y los días</span></a>');
+}
+
+const response = await fetch('./content.json', {cache: 'no-cache'});
+if (!response.ok) throw new Error(`Content request failed: ${response.status}`);
+const content = await response.json();
+render(content.stories);
+renderAlphabet();
+renderNumbers();
+renderCalendar();
+// Keep audio indices stable while placing the learning sections first.
+main.prepend(document.getElementById('alphabet'), document.getElementById('numbers'), document.getElementById('calendar'));
+const navigation = document.getElementById('story-nav');
+const heading = navigation.querySelector('strong');
+heading.after(navigation.querySelector('a[href="#alphabet"]'), navigation.querySelector('a[href="#numbers"]'), navigation.querySelector('a[href="#calendar"]'));
+
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+const readingSections = [...main.querySelectorAll('article[id]')];
+let currentSectionId = '';
+let navigationScrollTarget = null;
+let navigationScrollTimer;
+function setCurrentSection(id) {
+  if (id === currentSectionId) return;
+  currentSectionId = id;
+  sectionLinks.forEach(link => {
+    if (link.hash === '#' + id) {
+      link.setAttribute('aria-current', 'location');
+      // Keep the active link visible within the sidebar without moving the page.
+      const box = link.getBoundingClientRect();
+      const panel = navigation.getBoundingClientRect();
+      if (navigation.scrollHeight > navigation.clientHeight) {
+        if (box.top < panel.top) navigation.scrollTop -= panel.top - box.top + 8;
+        else if (box.bottom > panel.bottom) navigation.scrollTop += box.bottom - panel.bottom + 8;
+      } else if (navigation.scrollWidth > navigation.clientWidth) {
+        if (box.left < panel.left) navigation.scrollLeft -= panel.left - box.left + 8;
+        else if (box.right > panel.right) navigation.scrollLeft += box.right - panel.right + 8;
+      }
+    } else link.removeAttribute('aria-current');
+  });
+}
+function updateCurrentSection() {
+  if (navigationScrollTarget) return;
+  const readingLine = Math.min(window.innerHeight * 0.25, 180);
+  let current = readingSections[0];
+  for (const section of readingSections) {
+    if (section.getBoundingClientRect().top <= readingLine) current = section;
+    else break;
+  }
+  if (current) setCurrentSection(current.id);
+}
+let sectionUpdatePending = false;
+window.addEventListener('scroll', () => {
+  if (sectionUpdatePending) return;
+  sectionUpdatePending = true;
+  requestAnimationFrame(() => { updateCurrentSection(); sectionUpdatePending = false; });
+}, {passive:true});
+window.addEventListener('resize', updateCurrentSection);
+window.addEventListener('load', updateCurrentSection);
+function finishNavigationScroll() {
+  if (!navigationScrollTarget) return;
+  navigationScrollTarget = null;
+  clearTimeout(navigationScrollTimer);
+}
+sectionLinks.forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  navigationScrollTarget = link.hash.slice(1);
+  setCurrentSection(navigationScrollTarget);
+  const target = document.getElementById(navigationScrollTarget);
+  if (target) {
+    if (location.hash !== link.hash) {
+      history.replaceState({...history.state, learningPanel:'text-panel', readingScrollY:window.scrollY}, '', location.href);
+      history.pushState({learningPanel:'text-panel'}, '', link.hash);
+    }
+    const targetY = window.scrollY + target.getBoundingClientRect().top - 24;
+    window.scrollTo({top:Math.max(0, targetY), behavior:'instant'});
+  }
+  clearTimeout(navigationScrollTimer);
+  navigationScrollTimer = setTimeout(finishNavigationScroll, 1600);
+}));
+window.addEventListener('scrollend', finishNavigationScroll);
+// Fallback for browsers without scrollend support.
+window.addEventListener('scroll', () => {
+  if (!navigationScrollTarget) return;
+  clearTimeout(navigationScrollTimer);
+  navigationScrollTimer = setTimeout(finishNavigationScroll, 160);
+}, {passive:true});
+function resumeManualTracking() {
+  finishNavigationScroll();
+  requestAnimationFrame(updateCurrentSection);
+}
+window.addEventListener('wheel', resumeManualTracking, {passive:true});
+window.addEventListener('touchstart', resumeManualTracking, {passive:true});
+window.addEventListener('keydown', event => {
+  if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key) && !event.target.closest('button,input,select,[role="button"]')) resumeManualTracking();
+});
+updateCurrentSection();
+
+} catch (error) {
+  console.error('Unable to load page content', error);
+  main.textContent = location.protocol === 'file:'
+    ? 'Для загрузки контента откройте страницу через локальный HTTP-сервер или GitHub Pages.'
+    : 'Не удалось загрузить контент. Обновите страницу, чтобы попробовать снова.';
+  main.setAttribute('role', 'alert');
+}
+})();
+</script>
+<script>
+(() => {
+ const audio = document.getElementById('fixed-audio');
+ const dock = document.querySelector('.player-dock');
+ const play = document.getElementById('player-toggle');
+ const seek = document.getElementById('player-seek');
+ const elapsed = document.getElementById('player-elapsed');
+ const duration = document.getElementById('player-duration');
+ const speed = document.getElementById('playback-speed');
+ const note = document.getElementById('player-note');
+ const storageKey = 'spanish-story-playback-rate';
+ const savedRate = localStorage.getItem(storageKey);
+ if (savedRate && [...speed.options].some(option => option.value === savedRate)) speed.value = savedRate;
+ audio.playbackRate = Number(speed.value);
+ const positionPlayer = () => {
+  const viewport = window.visualViewport;
+  const bottom = viewport && viewport.scale === 1 ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+  dock.style.setProperty('--player-viewport-bottom', bottom + 'px');
+ };
+ const refreshPlayerPosition = () => { positionPlayer(); requestAnimationFrame(positionPlayer); };
+ window.addEventListener('resize', refreshPlayerPosition);
+ window.addEventListener('pageshow', refreshPlayerPosition);
+ if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', refreshPlayerPosition);
+  window.visualViewport.addEventListener('scroll', refreshPlayerPosition);
+ }
+ const format = value => { const seconds = Number.isFinite(value) ? Math.floor(value) : 0; return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'); };
+ const refresh = () => {
+  const ready = Number.isFinite(audio.duration) && audio.duration > 0;
+  seek.disabled = !ready;
+  seek.max = ready ? audio.duration : 100;
+  seek.value = ready ? audio.currentTime : 0;
+  const progress = ready ? audio.currentTime / audio.duration * 100 : 0;
+  seek.style.setProperty('--seek-progress', progress + '%');
+  seek.setAttribute('aria-valuetext', format(audio.currentTime) + ' / ' + format(audio.duration));
+  elapsed.textContent = format(audio.currentTime);
+  duration.textContent = format(audio.duration);
+  play.textContent = audio.paused ? '▶' : 'Ⅱ';
+  play.setAttribute('aria-label', audio.paused ? 'Воспроизвести' : 'Пауза');
+ };
+ play.addEventListener('click', () => {
+  if (audio.paused) audio.play().catch(() => { note.textContent = 'Не удалось включить аудио. Попробуй ещё раз.'; });
+  else audio.pause();
+ });
+ const skip = seconds => { if (Number.isFinite(audio.duration)) audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + seconds)); refresh(); };
+ document.getElementById('player-back').addEventListener('click', () => skip(-3));
+ document.getElementById('player-forward').addEventListener('click', () => skip(3));
+ seek.addEventListener('input', () => { if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value); refresh(); });
+ speed.addEventListener('change', () => {
+  audio.playbackRate = Number(speed.value);
+  localStorage.setItem(storageKey, speed.value);
+ });
+ ['play','pause','ended','timeupdate','loadedmetadata','durationchange','emptied','ratechange'].forEach(event => audio.addEventListener(event, refresh));
+ audio.addEventListener('play', refreshPlayerPosition);
+ refresh();
+})();
+</script>
+<script>
+(() => {
+ const tabs=[...document.querySelectorAll('.section-tab')],panels=[...document.querySelectorAll('[data-view-panel]')];
+ const readingReturnKey='spanish-story-reading-return';
+ const textAudio=document.getElementById('fixed-audio'),audio=document.getElementById('audio-story-player');
+ const title=document.getElementById('audio-story-title'),list=document.getElementById('audio-story-list'),toggle=document.getElementById('audio-toggle');
+ const seek=document.getElementById('audio-seek'),elapsed=document.getElementById('audio-elapsed'),duration=document.getElementById('audio-duration'),speed=document.getElementById('audio-speed');
+ const storageKey='spanish-story-playback-rate',savedRate=localStorage.getItem(storageKey);
+ if(savedRate&&[...speed.options].some(option=>option.value===savedRate))speed.value=savedRate;
+ audio.playbackRate=Number(speed.value);
+ const stories=Array.from({length:6},(_,index)=>({title:`История ${index+1}`,src:`audio-stories/story-${String(index+1).padStart(2,'0')}.mp3`}));
+ const format=value=>{const seconds=Number.isFinite(value)?Math.floor(value):0;return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')};
+ const refresh=()=>{const ready=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!ready;seek.max=ready?audio.duration:100;seek.value=ready?audio.currentTime:0;elapsed.textContent=format(audio.currentTime);duration.textContent=format(audio.duration);toggle.textContent=audio.paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',audio.paused?'Воспроизвести':'Пауза')};
+ const playAudio=()=>audio.play().catch(()=>{});
+ const selectStory=(story,index,autoplay=false)=>{audio.pause();audio.src=story.src;audio.setAttribute('aria-label',`Аудио ${story.title.toLowerCase()}`);title.textContent=story.title;list.querySelectorAll('.audio-story-choice').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));audio.load();if(autoplay)playAudio();refresh()};
+ stories.forEach((story,index)=>{const button=document.createElement('button');button.type='button';button.className='audio-story-choice';button.setAttribute('aria-pressed','false');button.innerHTML=`${story.title}<span>Испанский · русский</span>`;button.addEventListener('click',()=>selectStory(story,index,true));list.append(button)});
+ selectStory(stories[0],0,false);toggle.addEventListener('click',()=>audio.paused?playAudio():audio.pause());
+ const skip=seconds=>{if(Number.isFinite(audio.duration))audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+seconds));refresh()};
+ document.getElementById('audio-back').addEventListener('click',()=>skip(-3));document.getElementById('audio-forward').addEventListener('click',()=>skip(3));
+ seek.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(seek.value);refresh()});
+ speed.addEventListener('change',()=>{audio.playbackRate=Number(speed.value);localStorage.setItem(storageKey,speed.value)});
+ ['play','pause','ended','timeupdate','loadedmetadata','durationchange','emptied'].forEach(event=>audio.addEventListener(event,refresh));
+ const activate=tab=>{const panelId=tab.getAttribute('aria-controls');tabs.forEach(item=>{const selected=item===tab;item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1});panels.forEach(panel=>panel.hidden=panel.id!==panelId);document.body.dataset.activePanel=panelId;textAudio.pause();audio.pause();const textSpeed=document.getElementById('playback-speed'),rate=localStorage.getItem(storageKey)||'1';if([...textSpeed.options].some(option=>option.value===rate))textSpeed.value=rate;if([...speed.options].some(option=>option.value===rate))speed.value=rate;if(panelId==='audio-panel')audio.playbackRate=Number(speed.value);window.dispatchEvent(new CustomEvent('learningsectionchange',{detail:panelId}))};
+ const activateByPanelId=panelId=>{const tab=tabs.find(item=>item.getAttribute('aria-controls')===panelId);if(tab)activate(tab)};
+ if (!history.state?.learningPanel) history.replaceState({learningPanel:'text-panel'},'',location.href);
+ window.addEventListener('popstate',event=>{
+  const panelId=event.state?.learningPanel||'text-panel';
+  activateByPanelId(panelId);
+  if(panelId==='text-panel'){
+   const saved=event.state?.readingScrollY ?? Number(sessionStorage.getItem(readingReturnKey));
+   if(Number.isFinite(saved))requestAnimationFrame(()=>window.scrollTo(0,saved));
+   sessionStorage.removeItem(readingReturnKey);
+  }
+ });
+ tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();activate(tabs[next])})});
+})();
+</script>
+<script>
+(() => {
+ const player=new Audio(),buttons=[...document.querySelectorAll('.phrase-audio-button')];
+ let activeButton=null;
+ player.playbackRate=1;
+ const refresh=()=>buttons.forEach(button=>{
+  const playing=button===activeButton&&!player.paused;
+  button.textContent=playing?'Ⅱ Пауза':'▶ Слушать на испанском';
+  button.setAttribute('aria-pressed',String(playing));
+ });
+ const play=()=>player.play().catch(()=>refresh());
+ buttons.forEach(button=>{
+  button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{
+   if(activeButton===button&&!player.paused){player.pause();refresh();return}
+   player.pause();activeButton=button;player.src=button.dataset.audioSrc;player.playbackRate=1;player.load();refresh();play();
+  });
+ });
+ ['play','pause','ended','error'].forEach(event=>player.addEventListener(event,refresh));
+ window.addEventListener('learningsectionchange',event=>{if(event.detail!=='phrases-panel')player.pause()});
+})();
+</script>
+<script>
 (() => {
   const stories = document.getElementById('stories');
   const menu = document.getElementById('story-selection-menu');
