@@ -708,7 +708,7 @@ updateCurrentSection();
     const content=situation.content,material=document.createElement('div');material.className='practice-content';
     material.append(makeStage('Этап 1. Словарный запас',makeTable(content.vocabulary.map(entry=>[entry.es,entry.ru]),['Испанский','Русский'])));
     material.append(makeStage('Этап 2. Готовые разговорные конструкции',makeTable(content.phrases.map(entry=>[entry.es,entry.ru]),['Испанский','Русский'])));
-    material.append(makeStage('Этап 3. Понимание ответов собеседника',makeTable(content.understand.map(entry=>[entry.es,entry.ru]),['В ресторане могут сказать','Перевод'])));
+    material.append(makeStage('Этап 3. Понимание ответов собеседника',makeTable(content.understand.map(entry=>[entry.es,entry.ru]),['Собеседник может сказать','Перевод'])));
     const dialogue=content.dialogue.map(turn=>[turn.speaker,turn.es,turn.ru]);
     material.append(makeStage('Этап 4. Диалог и ролевая практика',makeTable(dialogue,['Роль','Испанский','Русский'],1)));
     const unexpected=document.createElement('div');unexpected.className='unexpected-list';

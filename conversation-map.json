@@ -414,6 +414,203 @@
     "situations": [
       "Отправить посылку",
       "Получить посылку",
+      {
+        "title": "Встретить курьера",
+        "content": {
+          "vocabulary": [
+            {
+              "es": "el repartidor / la repartidora",
+              "ru": "курьер"
+            },
+            {
+              "es": "el pedido",
+              "ru": "заказ"
+            },
+            {
+              "es": "el paquete",
+              "ru": "посылка"
+            },
+            {
+              "es": "la entrega",
+              "ru": "доставка"
+            },
+            {
+              "es": "la puerta",
+              "ru": "дверь"
+            },
+            {
+              "es": "el timbre",
+              "ru": "звонок в дверь"
+            },
+            {
+              "es": "el código de entrega",
+              "ru": "код доставки"
+            },
+            {
+              "es": "bajar",
+              "ru": "спуститься вниз"
+            },
+            {
+              "es": "abrir",
+              "ru": "открыть"
+            },
+            {
+              "es": "estar en camino",
+              "ru": "быть в пути"
+            }
+          ],
+          "phrases": [
+            {
+              "es": "¿Quién es?",
+              "ru": "Кто там?"
+            },
+            {
+              "es": "Soy el repartidor. Traigo un pedido para usted.",
+              "ru": "Я курьер. Я привёз вам заказ."
+            },
+            {
+              "es": "Sí, es para mí.",
+              "ru": "Да, это для меня."
+            },
+            {
+              "es": "¿Me puede abrir, por favor?",
+              "ru": "Можете открыть мне дверь, пожалуйста?"
+            },
+            {
+              "es": "Ahora bajo.",
+              "ru": "Сейчас спущусь."
+            },
+            {
+              "es": "¿Puede dejarlo en la puerta?",
+              "ru": "Можете оставить это у двери?"
+            },
+            {
+              "es": "¿Necesita el código de entrega?",
+              "ru": "Вам нужен код доставки?"
+            },
+            {
+              "es": "Muchas gracias. Que tenga buen día.",
+              "ru": "Большое спасибо. Хорошего дня."
+            }
+          ],
+          "understand": [
+            {
+              "es": "Buenas, traigo un paquete para usted.",
+              "ru": "Здравствуйте, я принёс вам посылку."
+            },
+            {
+              "es": "¿Es usted Iván?",
+              "ru": "Вы Иван?"
+            },
+            {
+              "es": "¿Me puede abrir? Estoy abajo.",
+              "ru": "Можете открыть? Я внизу."
+            },
+            {
+              "es": "¿Puede bajar a recogerlo?",
+              "ru": "Можете спуститься и забрать это?"
+            },
+            {
+              "es": "¿Me da el código de entrega, por favor?",
+              "ru": "Продиктуете код доставки, пожалуйста?"
+            },
+            {
+              "es": "No le oigo. ¿Puede repetirlo?",
+              "ru": "Я вас не слышу. Можете повторить?"
+            },
+            {
+              "es": "Se lo dejo en la puerta.",
+              "ru": "Я оставлю это у двери."
+            },
+            {
+              "es": "Estoy llegando. En cinco minutos estoy allí.",
+              "ru": "Я уже подъезжаю. Буду там через пять минут."
+            }
+          ],
+          "dialogue": [
+            {
+              "speaker": "Cliente",
+              "es": "¿Quién es?",
+              "ru": "Кто там?"
+            },
+            {
+              "speaker": "Repartidor",
+              "es": "Buenas. Soy el repartidor. Traigo un pedido para Iván.",
+              "ru": "Здравствуйте. Я курьер. Я привёз заказ для Ивана."
+            },
+            {
+              "speaker": "Cliente",
+              "es": "Sí, soy yo. ¿Es una caja o una bolsa?",
+              "ru": "Да, это я. Это коробка или пакет?"
+            },
+            {
+              "speaker": "Repartidor",
+              "es": "Es un paquete. Estoy abajo, en la puerta del edificio.",
+              "ru": "Это посылка. Я внизу, у входа в подъезд."
+            },
+            {
+              "speaker": "Cliente",
+              "es": "Ahora le abro. ¿Puede subir al segundo piso?",
+              "ru": "Сейчас открою. Можете подняться на второй этаж?"
+            },
+            {
+              "speaker": "Repartidor",
+              "es": "Claro. ¿Me da el código de entrega, por favor?",
+              "ru": "Конечно. Продиктуете код доставки, пожалуйста?"
+            },
+            {
+              "speaker": "Cliente",
+              "es": "Sí, es el cuatro, dos, ocho, uno.",
+              "ru": "Да, это четыре, два, восемь, один."
+            },
+            {
+              "speaker": "Repartidor",
+              "es": "Perfecto. Aquí tiene el paquete.",
+              "ru": "Отлично. Вот ваша посылка."
+            },
+            {
+              "speaker": "Cliente",
+              "es": "Muchas gracias. Que tenga buen día.",
+              "ru": "Большое спасибо. Хорошего дня."
+            },
+            {
+              "speaker": "Repartidor",
+              "es": "Gracias. Hasta luego.",
+              "ru": "Спасибо. До свидания."
+            }
+          ],
+          "unexpected": [
+            {
+              "situation": "Курьер просит спуститься за доставкой.",
+              "es": "No puedo subir. ¿Puede bajar a recogerlo, por favor?",
+              "ru": "Я не могу подняться. Можете спуститься и забрать доставку, пожалуйста?",
+              "reply_es": "Sí, bajo ahora. Espéreme un momento, por favor.",
+              "reply_ru": "Да, сейчас спущусь. Подождите меня немного, пожалуйста."
+            },
+            {
+              "situation": "Вы заказали еду, и курьер просит код.",
+              "es": "¿Me dice el código del pedido?",
+              "ru": "Скажите код заказа?",
+              "reply_es": "Sí, claro. El código es el cuatro, dos, ocho, uno.",
+              "reply_ru": "Да, конечно. Код — четыре, два, восемь, один."
+            },
+            {
+              "situation": "Вас нет дома, и вы просите оставить посылку у двери.",
+              "es": "¿Quiere que se lo deje en la puerta?",
+              "ru": "Оставить это у двери?",
+              "reply_es": "Sí, por favor. Déjelo delante de la puerta.",
+              "reply_ru": "Да, пожалуйста. Оставьте перед дверью."
+            },
+            {
+              "situation": "Курьер звонит, но вы не можете открыть прямо сейчас.",
+              "es": "Ya estoy aquí. ¿Me puede abrir?",
+              "ru": "Я уже на месте. Можете открыть?",
+              "reply_es": "Un momento, por favor. Ahora le abro.",
+              "reply_ru": "Секунду, пожалуйста. Сейчас открою."
+            }
+          ]
+        }
+      },
       "Уточнить адрес доставки",
       "Перенести доставку",
       "Найти потерянную посылку",
