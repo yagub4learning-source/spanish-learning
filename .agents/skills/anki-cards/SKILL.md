@@ -16,7 +16,7 @@ curl -X POST http://localhost:8765/ \
   -H 'Content-Type: application/json' \
   --data '{"action":"version","version":6}'
 ```
-
+AnkiConnect documentation: https://github.com/amikey/anki-connect
 1. Use AnkiConnect endpoint `localhost:8765`.
 2. Create card with type "Basic (and reversed card)" by default unless another type requested 
 3. Use `deckNames`, `modelNames`, and `modelFieldNames` (with `modelName`) to confirm the deck and field names. Respect existing settings. Do not create decks or note types unless requested.
