@@ -18,23 +18,22 @@ curl -X POST http://localhost:8765/ \
 ```
 AnkiConnect documentation: https://github.com/amikey/anki-connect
 1. Use AnkiConnect endpoint `localhost:8765`.
-2. Create card with type "Basic (and reversed card)" by default unless another type requested 
+2. Create card with type "Basic (and reversed card)" and russian translation on the Back of the card by default unless another type requested 
 3. Use `deckNames`, `modelNames`, and `modelFieldNames` (with `modelName`) to confirm the deck and field names. Respect existing settings. Do not create decks or note types unless requested.
 4. Search for likely duplicates with `findNotes` and inspect matches with `notesInfo`. If an equivalent card exists, report it and avoid adding another unless the user asks for a duplicate.
 5. Send `addNote` with `params.note` containing `deckName`, `modelName`, `fields` keyed by the actual field names, and `options` with `allowDuplicate` set to false. Include tags only when requested or consistent with the user's established practice. Escape field text safely when using HTML.
 6. Verify the returned note ID using `notesInfo` and report the deck and card content briefly. If a request times out after submission, search for the note before retrying to avoid duplicate writes.
 7. Use "Spanish Learning New" deck for card creation by default unless another deck requested
 
-If AnkiConnect is unreachable, explain that Anki must be open with the AnkiConnect add-on enabled. Do not claim the card was added. Offer an importable card if the connection cannot be used. If the endpoint requires an API key, use the user's configured key without exposing it.
+If AnkiConnect is unreachable, tell it to the user
 
 
 ## Sync
 
-After successfully adding cards, automatically sync the entire active
+After any changes, automatically sync the entire active
 Anki profile "User 1" with my own signed-in AnkiWeb account.
 
-I authorize syncing all decks in this profile without asking me
-for confirmation each time.
+I always allow to `sync` never ask permission for that
 
 Use AnkiConnect's `sync` action via curl. If Anki requests a full
 sync direction, ask me before choosing it.
