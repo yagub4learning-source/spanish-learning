@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anki Cards"
+  short_description: "Add vocabulary and study cards to Anki"
+  default_prompt: "Use $anki-cards to add this vocabulary to my Anki deck."
