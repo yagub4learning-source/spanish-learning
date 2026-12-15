@@ -17,10 +17,11 @@ curl -X POST http://localhost:8765/ \
   --data '{"action":"version","version":6}'
 ```
 
-1. Check the local AnkiConnect endpoint at `localhost:8765` with a JSON POST using API version 6. The request has an `action` and `version`, plus `params` when needed. Check the response's `error` and `result` fields. If the sandbox cannot connect, retry the read-only version check outside the sandbox using the available approval mechanism. A sandbox connection failure alone does not establish that Anki is offline.
-2. Use `deckNames`, `modelNames`, and `modelFieldNames` (with `modelName`) to confirm the deck and field names. Respect existing settings. Do not create decks or note types unless requested.
-3. Search for likely duplicates with `findNotes` and inspect matches with `notesInfo`. If an equivalent card exists, report it and avoid adding another unless the user asks for a duplicate.
-4. Send `addNote` with `params.note` containing `deckName`, `modelName`, `fields` keyed by the actual field names, and `options` with `allowDuplicate` set to false. Include tags only when requested or consistent with the user's established practice. Escape field text safely when using HTML.
-5. Verify the returned note ID using `notesInfo` and report the deck and card content briefly. If a request times out after submission, search for the note before retrying to avoid duplicate writes.
+1. Use AnkiConnect endpoint `localhost:8765`.
+2. Create card with type "Basic (and reversed card)" by default unless another type requested 
+3. Use `deckNames`, `modelNames`, and `modelFieldNames` (with `modelName`) to confirm the deck and field names. Respect existing settings. Do not create decks or note types unless requested.
+4. Search for likely duplicates with `findNotes` and inspect matches with `notesInfo`. If an equivalent card exists, report it and avoid adding another unless the user asks for a duplicate.
+5. Send `addNote` with `params.note` containing `deckName`, `modelName`, `fields` keyed by the actual field names, and `options` with `allowDuplicate` set to false. Include tags only when requested or consistent with the user's established practice. Escape field text safely when using HTML.
+6. Verify the returned note ID using `notesInfo` and report the deck and card content briefly. If a request times out after submission, search for the note before retrying to avoid duplicate writes.
 
 If AnkiConnect is unreachable, explain that Anki must be open with the AnkiConnect add-on enabled. Do not claim the card was added. Offer an importable card if the connection cannot be used. If the endpoint requires an API key, use the user's configured key without exposing it.
